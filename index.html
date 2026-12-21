@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adele Labs · Ночная смена · CTF</title>
+<style>
+:root{--bg:#f2f3f5;--card:#fff;--tx:#1b1b1f;--mu:#6f7380;--bd:#e7e9ee;--dot:#d3d6de;--chip:#f4f5f8;--btn:#16171a;--btx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.i{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+header{display:flex;align-items:center;gap:10px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand{display:flex;gap:10px;align-items:center;margin-right:auto}.brand b{font-size:18px}.brand small{display:block;color:var(--mu);font-size:12px;line-height:1.1}
+.mk{width:36px;height:36px;padding:7px;background:#16171a;color:#7ee787;border-radius:11px}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;display:flex;gap:6px;align-items:center;position:relative}.pill:hover{border-color:var(--tx)}
+.pill.dot:after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--card)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:28px;padding:16px 28px 20px;overflow:hidden}
+.pane{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;position:relative}
+.ev{--b0:#fff1a0;--b1:#ecd35c}.say{--b0:#b9c8ff;--b1:#8da3f0}.mem{--b0:#ffd2ae;--b1:#eaa774}.rep{--b0:#dac7f6;--b1:#b293e5}.dev{--b0:#bde8c3;--b1:#84c68d}.cg{--b0:#ffe3a6;--b1:#e0b44f}.ord{--b0:#ffc9de;--b1:#ee9bbc}
+.nb{align-self:center;max-height:100%;padding:16px 16px 16px 44px;background-image:repeating-linear-gradient(transparent 0 27px,var(--bd) 27px 28px);transform:rotate(-1deg);box-shadow:0 10px 24px #0002;border-radius:8px 16px 16px 8px}
+.nb:before{content:"";position:absolute;left:36px;top:0;bottom:0;width:1.5px;background:#e5484d66}
+.nb h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tk{text-align:left;width:100%;background:var(--b0);border:1.5px solid var(--b1);border-radius:8px;color:#1b1b1f;font-weight:500;padding:9px 12px;display:flex;gap:8px;align-items:flex-start;flex:none}
+.tk small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.tk.cur{outline:2px dashed #5b7cff;outline-offset:3px}
+.cbx{flex:0 0 18px;height:18px;border-radius:5px;border:1.5px solid #0006;margin-top:1px;display:grid;place-items:center;color:#fff}
+.done .cbx{background:#2da44e;border-color:#2da44e}
+.stagew{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;height:100%;min-width:0}
+.lap{width:100%;max-width:1180px;height:100%;max-height:860px;display:flex;flex-direction:column;align-items:center;min-height:0}
+.lid{flex:1;min-height:0;width:100%}
+.scr{width:100%;height:100%;background:#0a0b0e;border:3px solid #c4c8d2;border-radius:18px 18px 4px 4px;padding:12px 10px 10px;box-shadow:0 14px 34px #0004}
+.scr-in{height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#0f1219;--card:#181c25;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--chip:#232834;--btn:#f2f3f5;--btx:#16171a;color:var(--tx)}
+.base{flex:none;width:104%;height:16px;border-radius:2px 2px 20px 20px;background:linear-gradient(#e3e6ec,#a9afbc);box-shadow:0 8px 14px #0003}
+.wbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#141720;border-bottom:1px solid var(--bd);flex:none}
+.wbar:after{content:"ctf / offline";margin-left:auto;color:var(--mu);font:12px ui-monospace,Menlo,monospace}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840;margin-right:10px}
+.wt{border:0;background:transparent;color:var(--mu);border-radius:8px;padding:5px 12px;display:flex;gap:6px;align-items:center;font-size:13px}.wt.on{background:var(--chip);color:var(--tx)}
+.wmain{flex:1;min-height:0}.wmain .pane{height:100%;background:transparent;border-radius:0;padding:14px}
+#p2,#p3{display:none}body[data-tab="2"] #p1,body[data-tab="3"] #p1{display:none}body[data-tab="2"] #p2,body[data-tab="3"] #p3{display:flex}
+#q{background:var(--chip);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:16px;flex:none}
+#ref{display:flex;flex-direction:column;gap:8px}#ref details{background:var(--chip);border-radius:12px;padding:0 12px}#ref summary{cursor:pointer;font-weight:600;padding:10px 0}#ref details>div{padding-bottom:10px;font-size:14px}#ref p{margin:0 0 8px}
+#ref table{width:100%;border-collapse:collapse}#ref td{border-top:1px solid var(--bd);padding:5px 8px 5px 0;vertical-align:top}#ref td:first-child{font:600 13px ui-monospace,Menlo,monospace;width:36%}
+.grp{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-top:4px}
+.goal{background:var(--chip);border-radius:12px;padding:10px 12px;flex:none;display:flex;flex-direction:column;gap:6px;max-height:46%;overflow:auto}.goal span{color:var(--mu);font-size:14px}
+.gb{display:flex;gap:8px;flex-wrap:wrap}.gb button,.k button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.rv{background:#2da44e22;border:1px solid #2da44e;border-radius:10px;padding:8px 10px;font-size:14px}.rv b{display:block;color:#7ee787}.rv code{display:block;white-space:pre-wrap;margin-top:4px;font:13px ui-monospace,Menlo,monospace;color:#79c0ff;word-break:break-all}
+#term{flex:1;min-height:90px;overflow:auto;background:#0b0f19;border-radius:12px;padding:10px 12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word}
+#term .c{color:#79c0ff}#term .ok{color:#7ee787}#term .er{color:#ff8b8b}#term .mu{color:#8b949e}#term .u{color:#e3b341}
+.nx{margin-left:8px;border:0;background:#fff;color:#16171a;border-radius:999px;padding:3px 12px;font-weight:600}
+.inp{display:flex;gap:8px;align-items:center;background:#0b0f19;border-radius:12px;padding:4px 12px;flex:none;color:#7ee787;font:14px ui-monospace,Menlo,monospace}
+.inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6edf3;font:16px ui-monospace,Menlo,monospace;padding:8px 0}
+.k{display:flex;gap:6px;overflow-x:auto;flex:none}.k button{font:600 13px ui-monospace,Menlo,monospace;flex:none}
+.fl{background:var(--chip);border-radius:12px;overflow:hidden;flex:none}.fl h4{margin:0;padding:6px 12px;font:600 13px ui-monospace,Menlo,monospace;background:var(--b0);color:#1b1b1f;border-bottom:1.5px solid var(--b1)}
+.fl pre{margin:0;padding:8px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:var(--tx)}
+#pm{position:fixed;inset:0;z-index:90;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}#pm.on{display:flex}
+.pmb{background:var(--card);border-radius:20px;padding:16px;width:min(720px,100%);max-height:88dvh;overflow:auto}
+.pmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pmh h2{margin:0;font-size:18px}
+.pmh button{border:0;background:var(--chip);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.board{background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:18px 18px;background-color:var(--bg);border-radius:16px;padding:18px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 8px}
+.pin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:13px;transform:rotate(var(--r))}
+.pn{width:74px;height:74px;border-radius:50%;background:var(--b0);border:3.5px solid var(--b1);display:grid;place-items:center;color:#1b1b1f;position:relative;box-shadow:0 4px 10px #0003,inset 0 -6px 0 #0001}
+.pn:before{content:"";position:absolute;top:-9px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa1ae 60%,#5d6472)}
+.pin.lk .pn{background:transparent;border:2px dashed var(--mu);box-shadow:none;color:var(--mu)}.pin.lk .pn:before{display:none}.pin.lk .pn svg{opacity:.35}
+.pin b{display:block}.pin small{color:var(--mu);font-size:12px;line-height:1.2;max-width:120px;display:block}
+.pin.fresh .pn{animation:st .6s cubic-bezier(.3,1.5,.5,1)}@keyframes st{0%{transform:translateY(-40px) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--btn);color:var(--btx);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:120;white-space:nowrap}#toast.on{opacity:1}
+#nav{display:none}
+@media(max-width:900px){
+ main{display:block;padding:6px}
+ .nb{height:100%;transform:none;border-radius:14px}
+ body[data-tab="0"] .stagew{display:none}body:not([data-tab="0"]) .nb{display:none}
+ header{padding:8px 14px}.brand small,.pill span.t{display:none}
+ .base,.wbar{display:none}.lap{max-width:none;max-height:none}.scr{padding:4px;border-width:2px;border-radius:12px}
+ .wmain .pane{padding:10px}
+ #nav{display:flex;gap:4px;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px}
+ #nav button{flex:1;border:0;background:transparent;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px;border-radius:10px}
+ #nav button.on{color:var(--tx);background:var(--chip);font-weight:600}
+ .board{grid-template-columns:repeat(3,1fr)}#toast{bottom:150px}
+}
+
+#term{min-height:60px;overflow-wrap:anywhere;scrollbar-color:#373f52 transparent}
+#term>div{padding-bottom:3px}
+#term .c{padding-top:5px}
+#term .ok{font-weight:600}
+#term .mu{color:#a7afbf}
+#k{justify-content:space-between;font:12px/1.5 ui-monospace,monospace;color:#acb6c8;flex:none;gap:8px;flex-wrap:wrap}
+#k strong{color:#7ee787;font-weight:500}
+.inp{border:1px solid #354259;padding-right:6px}
+.inp:focus-within{border-color:#79c0ff}
+.inp button{font:13px monospace;border:0;color:#d9e7ff;background:#222d40;padding:6px 10px;border-radius:7px}
+.inp button:hover{background:#32415b}
+#count{font-size:14px;color:var(--mu);float:right;padding-top:7px}
+.goal span{color:#bec6d3}
+#ref code{color:#9ed4ff}
+#ref td{overflow-wrap:anywhere}
+#toast{bottom:auto;top:14px}
+#fl>div{overflow-wrap:anywhere}
+#p0:before{height:var(--rule,100%)}
+@media(max-width:600px){#k{font-size:11px}#term{font-size:13px}.goal{gap:4px;padding:8px 10px}.wmain #p1{gap:7px}.goal span{font-size:13px}#toast{top:8px}.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:550px){.goal{max-height:34%}#k{display:none}header{padding:3px 12px}.wmain #p1{padding:6px;gap:4px}#nav button{padding:2px}}
+
+#panel{flex:none;padding:11px 15px;border:1px solid #364153;background:radial-gradient(#303846 0.9px,transparent 1px) 0 0/14px 14px,#111620;border-radius:12px;font:12px ui-monospace,monospace}
+#panel header{background:none;display:flex;align-items:center;justify-content:space-between;padding:0;border:none;gap:4px;box-shadow:none}
+#panel header b{color:#ff9799;letter-spacing:1px}#panel.open header b{color:#7ee787}
+#panel .cells{margin:12px 0 4px;display:flex;align-items:center;justify-content:space-around;position:relative;gap:4px}
+.cells:before{content:'';position:absolute;left:2%;right:2%;top:50%;border-top:2px dashed #495467}
+.cells>*{z-index:1}
+.cells b,.cells i{display:grid;place-items:center;min-width:0;width:clamp(23px,6vw,46px);height:36px;border-radius:8px;font:bold 17px monospace}
+.cells b{color:#7ee7ad;background:#12332c;border:1px solid #36745e}
+.cells .on{background:#46232e;color:#ff9ba7;border:1px solid #bc5264;box-shadow:0 0 15px #fd466722}
+.cells i{color:#89bafd;background:#202e44;border:1px solid #384e75}
+#panel.open i{color:#7ee787;background:#153428;border-color:#326142}
+#panel small{display:block;color:#bbc5d8;font:12px/1.35 ui-monospace,monospace;margin-top:8px;white-space:pre-wrap}
+#panel mark{background:none;color:#ffd787}
+#goal{max-height:30%}
+#goal b{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#goal button{border:1px solid #445068;background:#181e29;color:#f8df99;font-size:12px;border-radius:16px;padding:4px 10px;display:flex;gap:5px;align-items:center}
+#term{line-height:1.45}
+#sign{white-space:nowrap}#ref details p{line-height:1.6}
+@media(max-width:600px){#panel{padding:9px}#panel header{font-size:11px}.cells i{display:none}.cells b{height:30px;font-size:15px;flex:1}#panel small{font-size:11px}#goal b{font-size:14px}#goal button{padding:4px 7px}}
+@media(max-height:570px){#panel .cells{margin:5px 0}.cells b,.cells i{height:24px}#panel{padding:5px}#panel small{display:none}#goal span{display:none}#goal{padding:5px}#term{min-height:54px}}
+
+#panel{display:flex;align-items:center;gap:20px;padding:14px 18px;background:radial-gradient(#303846 .8px,transparent 1px) 0 0/14px 14px,#101520;border-color:#37445a}
+#panel>svg{width:64px;color:var(--accent);filter:drop-shadow(0 0 10px #7bb4ff33);flex:none}
+#panel>div{min-width:0}
+#panel b{color:var(--accent);letter-spacing:1px;font-size:12px}
+#panel pre{font:600 15px/1.35 ui-monospace,monospace;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){#panel{gap:12px;padding:10px}#panel>svg{width:44px}#panel pre{font-size:12px}#panel b{font-size:10px}}
+@media(max-height:560px){#panel{padding:4px}#panel pre{font-size:11px;line-height:1.15}#panel svg{width:32px}#panel b{display:none}#goal span{display:block;font-size:12px}#goal{max-height:24%}}
+</style></head><body data-tab="1">
+<header><div class="brand"><svg class="i mk" id="mk" viewBox="0 0 24 24"></svg><div><b>Adele Labs</b><small>Ночная смена · CTF</small></div></div>
+<button class="pill" id="rs" aria-label="Сбросить прогресс"></button><button class="pill" id="pb"></button></header>
+<main>
+<section class="pane nb" id="p0"><h2>Миссии <span id="count"></span></h2><div id="tl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+<div class="stagew"><div class="lap"><div class="lid"><div class="scr"><div class="scr-in">
+<div class="wbar"><i></i><i></i><i></i><button class="wt" data-n="1"></button><button class="wt" data-n="2"></button><button class="wt" data-n="3"></button></div>
+<div class="wmain">
+
+<section class="pane" id="p1"><div class="goal" id="goal"></div><div id="panel"></div><div id="term" role="log" aria-label="Вывод терминала" tabindex="0"></div>
+<form class="inp" id="prompt"><span id="sign">$</span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="512" enterkeyhint="go" aria-label="Ввести команду" placeholder="Введи команду…"><button type="submit" aria-label="Выполнить введённую команду">Enter ↵</button></form></section>
+<section class="pane" id="p3"><input id="q" type="search" placeholder="Поиск по справочнику" aria-label="Поиск по справочнику"><div id="ref"><details><summary>Ночная смена · как играть</summary><div><p>Ты на ночной репетиции фестиваля. Организаторы оставили 16 флагов в автоматах, роботах и сценическом оборудовании. Введи команду и нажми Enter. Консоль управляет только вымышленными устройствами игры. Флаг засчитывается автоматически, как только цель достигнута.</p></div></details><details><summary>Команды текущей миссии</summary><div><p>Введи <code>help</code> или посмотри вкладку «Система». Например, если указано <code>hit предмет</code>, замени слово «предмет» именем мишени. Сами команды вводи латиницей.</p></div></details><details><summary>Файлы и скрытые имена</summary><div><p><code>ls</code> показывает файлы, <code>ls -a</code> включает скрытые. <code>cat имя</code> читает файл. Можно указать несколько имён через пробел. <code>wc файл</code> считает строки.</p></div></details><details><summary>Отбор и сортировка</summary><div><p><code>grep OK файл</code> находит строки с OK. Для точного поиска буквы между пробелами введи <code>grep " B " файл</code>. Ключ -v исключает совпадения. <code>sort</code> сортирует строки, <code>uniq</code> убирает соседние повторы, <code>cut 2</code> берёт второе слово.</p></div></details><details><summary>Цепочки</summary><div><p>Знак | передаёт результат следующей команде. Например, <code>grep OK log.txt | sort | cut 2</code> отберёт строки OK, упорядочит их и оставит второе слово каждой строки. Имя файла указывают в первой команде.</p></div></details><details><summary>Кодировки</summary><div><p><code>hex</code> переводит пары символов 0–9 и A–F в текст, <code>url</code> снимает запись вида %41, <code>b64</code> декодирует Base64. Можно передать имя файла, текст или результат через |.</p></div></details><details><summary>Управление</summary><div><p><code>hint</code> — подсказка, <code>status</code> — показания прибора, <code>clear</code> — очистка экрана. <code>retry</code> начинает миссию заново, сохраняя награды. <code>next</code> переходит к следующей нерешённой миссии. Стрелки вверх и вниз листают историю.</p></div></details></div><div id="nf" hidden>Ничего не найдено</div></section><section class="pane" id="p2"><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+</div></div></div></div><div class="base"></div></div></div>
+</main>
+<nav id="nav"></nav>
+<div id="pm"><div class="pmb"><div class="pmh"><h2>Пины <span id="pc" style="color:var(--mu);font-weight:400"></span></h2><button id="px"></button></div><div class="board" id="bd"></div></div></div>
+<div id="toast"></div>
+<script>
+const P={term:'<path d="M4 5h16v14H4zM8 10l3 2-3 2M13 15h4"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12l5 5 9-10"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+const ic=(n,s=18)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}">${P[n]}</svg>`;
+const $=id=>document.getElementById(id),H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CL=['ev','say','mem','rep','dev','cg','ord'];
+const TK=[{"t": "Автомат 256", "d": "Используй переполнение счётчика", "tag": "ARCADE", "goal": "На табло 246 очков. Заставь счётчик обнулиться ровно за два удара. Сброс питания стирает комбо.", "f": {"cabinet.ini": "counter_bits = 8\nmin = 0\nmax = 255\nafter_max = 0\nbonus_stage = 0", "points.txt": "coin  +3\nstar  +7\nring  +5\nball  +2"}, "ops": "hit предмет — ударить по мишени", "h": "После 255 сразу идёт 0. Сколько очков не хватает до 256? Проверь points.txt.", "why": "В восьми разрядах помещаются числа от 0 до 255. При 246 + 7 + 3 табло возвращается к нулю. Два кольца тоже подходят.", "start": {"score": 246, "hits": 0}}, {"t": "Чужая волна", "d": "Перехвати эфир пиратского радио", "tag": "RADIO", "goal": "В записи три передачи. Собери фразу канала B по номерам и отправь её в эфир.", "f": {"air.log": "03 B HT\n01 C SO\n02 B DNIG\n01 A SUN\n01 B MI\n02 C NG\n02 A SET"}, "ops": "tune буква — выбрать канал A, B или C\nsend фраза — передать собранное слово", "h": "Оставь строки с пробелами вокруг B. Отсортируй по номеру, возьми третье слово каждой строки.", "why": "Части MI, DNIG и HT нужно читать в порядке номеров. Положение строки в записи не гарантирует порядок передачи.", "start": {"channel": "A"}}, {"t": "Робот за кулисами", "d": "Перепрограммируй маршрут курьера", "tag": "ROVER", "goal": "Перехвати управление роботом R и забери спрятанный чип X. Стены отмечены #. Сохрани маршрут в памяти и запусти его.", "f": {"route.txt": "U вверх   D вниз   L влево   R вправо\nПамять на 8 шагов. Каждый запуск начинается со старта."}, "ops": "program путь — записать до 8 букв U D L R слитно\nrun — запустить робота", "h": "Сначала пройди по верхней дорожке до поворота. После стены робот остановится на последней свободной клетке.", "why": "Маршрут RRDDRR обходит обе стены. Робот выполняет записанную последовательность буквально.", "start": {"path": "", "x": 0, "y": 0}}, {"t": "Невидимая сцена", "d": "Верни вырезанный финал игры", "tag": "STAGE", "goal": "В папке игры есть скрытые сцены. Найди ту, где стоит метка ending, и поставь её вместо обычной заставки.", "f": {"menu.scene": "intro / title", "credits.scene": "roll / names", ".garden.scene": "demo / garden", ".orbit.scene": "ending / lost moon", ".cache": "empty"}, "ops": "ls -a — показать скрытые имена\nload имя — загрузить сцену\nplay — показать сцену", "h": "Имена скрытых файлов начинаются с точки. Через cat можно прочесть два файла за раз.", "why": "Обычный список пропускает имена с точкой. Их всё ещё можно прочитать, что и позволило найти скрытый финал.", "start": {"scene": "menu.scene"}}, {"t": "Плёнка задом наперёд", "d": "Восстанови спрятанный джингл", "tag": "TAPE", "goal": "Три дорожки записаны вразнобой. Разверни нужные фрагменты и собери фразу MOONLIGHT.", "f": {"studio.txt": "flip разворачивает ровно одну дорожку.\nВ микс входят все три дорожки по одному разу."}, "ops": "flip буква — развернуть дорожку\nmix три_буквы — склеить дорожки в заданном порядке", "h": "Раздели слово на фрагменты по три буквы. Сопоставь начало и конец с дорожками.", "why": "OOM превращается в MOO, THG в GHT. Между ними остаётся NLI. Порядок дорожек B, C, A.", "start": {"a": "THG", "b": "OOM", "c": "NLI"}}, {"t": "Остров из бета-версии", "d": "Попади на остров из старой версии", "tag": "SAVE", "goal": "В новой игре убрали мост на секретный остров, но сохранили настройку. Сравни сохранения и верни только настройку моста, сохранив текущие очки и погоду.", "f": {"old.sav": "bridge=open\nscore=12\nweather=rain", "now.sav": "bridge=closed\nscore=98\nweather=sun"}, "ops": "diff файл файл — сравнить версии\nset поле значение — изменить рабочую копию\nresume — проверить сохранение", "h": "Сравни две версии через diff. Меняется только параметр bridge.", "why": "Старые значения score и weather затёрли бы прогресс. Для перехода на остров достаточно вернуть один параметр.", "start": {"bridge": "closed", "score": "98", "weather": "sun"}}, {"t": "Под афишей", "d": "Сними лишние слои плаката", "tag": "POSTER", "goal": "В исходнике афиши спрятано созвездие. Оставь видимыми только фон и звёзды и выведи результат на экран.", "f": {"layers.txt": "01  base   тёмный фон\n02  dots   звёзды\n03  fog    туман\n04  title  реклама\n05  grid   сетка редактора"}, "ops": "hide имя — скрыть слой\nshow имя — вернуть слой\nrender — вывести афишу", "h": "В списке слоёв второй столбец содержит имена. Не трогай base и dots.", "why": "Туман, реклама и сетка закрывали рисунок, но сами звёзды сохранились на отдельном слое.", "start": {"on": ["base", "dots", "fog", "title", "grid"]}}, {"t": "Кадр-призрак", "d": "Поймай вставку в видеопотоке", "tag": "FRAME", "goal": "В ролик вставили один лишний кадр. Найди повтор номера в журнале, остановись на втором экземпляре и сохрани его.", "f": {"frames.log": "time_ms  frame\n4000  100\n4040  101\n4080  102\n4120  102\n4160  103\n4200  104"}, "ops": "seek время — перейти к метке в миллисекундах\nstep — вперёд на один кадр\nsnap — сохранить кадр", "h": "Два кадра с одним номером приходят в разное время. У второго метка на 40 мс больше.", "why": "Кадр 102 повторяется в 4080 и 4120 мс. Содержимое спрятано во втором экземпляре.", "start": {"ms": 4000}}, {"t": "Потерянный архив", "d": "Склей рассыпавшийся файл", "tag": "ARCHIVE", "goal": "Части архива перепутаны, одна копия испорчена. Собери запись из исправных частей по порядку и открой её.", "f": {"index.txt": "03  OK   tail\n02  BAD  noise\n01  OK   head\n02  OK   core", "head": "U1RB", "core": "UkRV", "tail": "U1Q=", "noise": "WFhY"}, "ops": "join имена — склеить части через пробел\nunpack — прочитать собранный Base64", "h": "Сначала отбери строки OK и упорядочь их по номеру. join принимает имена из третьего столбца.", "why": "После склейки получается U1RBUkRVU1Q=. Декодирование даёт STARDUST.", "start": {"blob": ""}}, {"t": "Свет на крыше", "d": "Вызови секретную вспышку", "tag": "CLOCK", "goal": "Скрытый режим проявляется, если оба прожектора вспыхнут ровно в полдень. Часы сцены идут точно, а A и B сбились.", "f": {"sync.log": "master 12:00:00\nA      11:59:54\nB      12:00:09"}, "ops": "adjust буква секунды — сдвинуть часы на число со знаком\nflash — одновременно включить прожекторы", "h": "Отстающие часы нужно перевести вперёд, спешащие назад. Используй поправку в секундах.", "why": "Первый прожектор отстаёт на шесть секунд. Второй спешит на девять.", "start": {"a": -6, "b": 9}}, {"t": "Разводка сцены", "d": "Перенаправь сигналы между приборами", "tag": "PATCH", "goal": "В микшере перепутаны кабели. Соедини каждый источник с его прибором. Можно менять местами два штекера.", "f": {"plan.txt": "1  bass   → floor\n2  voice  → speaker\n3  video  → screen\n4  light  → laser"}, "ops": "swap N M — поменять штекеры местами\ntest — подать сигнал на все приборы", "h": "Фиксируй по одному месту слева направо. Номера разъёмов начинаются с 1.", "why": "Каждый обмен ставит один прибор на место. После трёх обменов последний разъём тоже совпадает с планом.", "start": {"ports": ["speaker", "screen", "laser", "floor"]}}, {"t": "Вечный цикл", "d": "Перепиши программу игрового дрона", "tag": "DRONE", "goal": "Дрон зациклился. Даже если вывести его из цикла, он сбросит чип. Измени один переход, чтобы дрон сел с обоими грузами.", "f": {"flight.bot": "1 PICK red\n2 PICK blue\n3 GOTO 2\n4 DROP blue\n5 LAND"}, "ops": "trace — пройти программу по шагам\npatch строка адрес — поменять цель GOTO\nrun — запустить изменённую программу", "h": "Строка 3 возвращает дрон назад. При переходе на 4 пропадёт синий груз.", "why": "Переход с третьей строки сразу на пятую завершает цикл и пропускает сброс синего груза.", "start": {"dest": 2, "cargo": []}}, {"t": "Ложный дубль", "d": "Собери запись из журнала событий", "tag": "REPLAY", "goal": "Проигрыватель дважды получил часть ударов барабана. Убери копии с одинаковым номером и запиши правильную последовательность букв.", "f": {"beat.log": "04 OK K\n02 OK S\n03 OLD X\n01 OK K\n02 OK S\n05 OK H\n03 OK H\n04 OK K\n06 OK H"}, "ops": "record буквы — записать ритм слитно\nlisten — проиграть дорожку", "h": "Отбери OK. Сначала sort, затем uniq и только потом cut 3. Одинаковые буквы с разными номерами нужны обе.", "why": "Строки 02 и 04 пришли дважды. Удары H в конце имеют разные номера и остаются в записи.", "start": {"track": ""}}, {"t": "Фальшивый пиксель", "d": "Найди спрятанную точку на экране", "tag": "PIXEL", "goal": "После сбоя изменился один пиксель. В каждой строке и каждом столбце должно гореть чётное число точек. Исправь рисунок.", "f": {"panel.txt": "1 светится, 0 погашен. Координаты отсчитываются сверху слева от 1.\nСначала строка, затем столбец."}, "ops": "check — посчитать огни по строкам и столбцам\ntoggle строка столбец — переключить точку\ndisplay — вывести исправленный рисунок", "h": "Пересечение нечётной строки и нечётного столбца указывает на сбой.", "why": "Третья строка и четвёртый столбец содержали нечётное число огней. Одна правка исправляет оба счётчика.", "start": {"grid": ["0110", "1001", "1000", "0110"]}}, {"t": "Скрытый трек", "d": "Восстанови звуковую дорожку из титров", "tag": "SUBTITLE", "goal": "В титрах спрятаны строки для синтезатора. Сними два слоя кодировки, извлеки ноты и исполни мелодию.", "f": {"sub.log": "03 FX  %34%37\n02 TXT  00\n01 FX  %34%33\n04 FX  %34%31\n02 FX  %34%35\n05 FX  %34%33", "format.txt": "FX / столбец 3 → URL → HEX → название ноты"}, "ops": "keys ноты — исполнить слитную последовательность A–G", "h": "Отбери FX. После сортировки возьми третий столбец, затем передай результат в url и hex.", "why": "Сначала %34%33 превращается в 43, затем HEX даёт C. Так восстанавливаются все пять нот.", "start": {"notes": ""}}, {"t": "Последний показ", "d": "Запусти альтернативную концовку фестиваля", "tag": "FINALE", "goal": "У шоу две концовки. Найди скрытый сценарий, загрузи его, собери команды LIVE по порядку и запусти их точно в момент CUE.", "f": {"show.txt": "Обычная версия.\nАльтернативные версии скрыты.\nCUE в секундах, таймер в миллисекундах.", "main.show": "DAY / стандартный финал", ".night.show": "NIGHT / альтернативный финал\nCUE = 7.5 s", "cue.log": "04 LIVE  41\n01 LIVE  4e\n02 TEST  5a\n03 LIVE  56\n02 LIVE  4f"}, "ops": "load имя — загрузить сценарий\nqueue слово — записать команду из HEX\nseek число — установить время в мс\nstart — запустить шоу", "h": "Проверь ls -a. Собери LIVE через sort, cut 3 и hex. Умножь время CUE на тысячу.", "why": "В ночном сценарии метка 7,5 секунды равна 7500 мс. Строки LIVE дают команду NOVA.", "start": {"scene": "main.show", "queue": "", "ms": 0}}];
+const PN=[['run','Архивист','Прочитай файл через cat','term'],['flag','Флаг добыт','Захвати один флаг','flag'],['grep','Следопыт','Найди строку через grep','search'],['pipe','Конвейер','Соедини команды через |','list'],['decode','Архивариус','Сними кодировку','file'],['half','Экватор','Собери 8 флагов','lock'],['hard','Пилот','Пройди сложную миссию','term'],['ref','Теоретик','Открой справочник','bulb'],['all','Мастер CTF','Собери все флаги','shield']]
+const blank=()=>({done:[],pins:[],cur:0,work:{}})
+let S=blank(),fresh=new Set()
+const storageKey='adele-night-v1'
+try {const j=JSON.parse(localStorage.getItem(storageKey));if(j?.work&&TK[j.cur])S=j}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(S))}catch{}}
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const give=id=>{if(S.pins.includes(id))return;S.pins.push(id);fresh.add(id);toast('Новый пин: '+PN.find(p=>p[0]==id)[1]);$('pb').classList.add('dot');drawPins();save()};
+/* ===== отрисовка ===== */
+function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);if(k%4===0){const g=document.createElement('div');g.className='grp';g.textContent=['01 · Игровой зал','02 · За кулисами','03 · Главная сцена','04 · Ночное шоу'][k/4];$('tl').append(g)}$('tl').append(b)})}
+function drawPins(){const got=PN.filter(p=>S.pins.includes(p[0])).length;$('pc').textContent=got+' / '+PN.length;$('pb').innerHTML=ic('pin')+`<span class="t">Пины</span> ${got}/${PN.length}`;
+ $('bd').innerHTML=PN.map((p,k)=>{const on=S.pins.includes(p[0]);return`<div class="pin ${on?CL[k%7]:'lk'} ${fresh.has(p[0])?'fresh':''}" style="--r:${(k*37%9)-4}deg"><div class="pn">${ic(p[3],30)}</div><div><b>${on?p[1]:'???'}</b><small>${p[2]}</small></div></div>`}).join('')}
+const go=n=>{if(n==0&&innerWidth>900)return;if(n==3)give('ref');document.body.dataset.tab=n;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==n));document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',+b.dataset.n==n))};
+[['list','Цели'],['term','Терминал'],['file','Система'],['bulb','Справка']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
+const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Система';wts[2].innerHTML=ic('bulb',15)+'Справочник';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
+$('mk').innerHTML=P.shield;$('rs').innerHTML=ic('reset')+'<span class="t">Сбросить</span>';$('px').innerHTML=ic('x');
+$('q').oninput=()=>{const v=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#ref details').forEach(d=>{const hit=d.textContent.toLowerCase().includes(v);d.hidden=!hit;d.open=!!v&&hit;n+=hit});$('nf').hidden=!!n};
+$('pb').onclick=()=>{$('pm').classList.add('on');$('pb').classList.remove('dot');drawPins();setTimeout(()=>{fresh=new Set},700)};
+$('px').onclick=()=>$('pm').classList.remove('on');$('pm').onclick=e=>{if(e.target==$('pm'))$('pm').classList.remove('on')};
+const input=$('in'), term=$('term')
+let t,w,historyList=[],cursor=0,draft=''
+const files=()=>Object.keys(t.f)
+function out(msg,cls=''){
+ const d=document.createElement('div')
+ d.className=cls;d.textContent=msg;term.append(d)
+ if(term.children.length>280)term.firstChild.remove()
+ term.scrollTop=term.scrollHeight
+}
+function drawList(){
+ drawTasks()
+ $('p0').style.setProperty('--rule','0px')
+ $('p0').style.setProperty('--rule',$('p0').scrollHeight+'px')
+}
+function fail(msg){throw new Error(msg)}
+function decode(cmd,s){
+ try{
+  if(cmd==='url')return decodeURIComponent(s.replace(/\+/g,' '))
+  if(cmd==='hex'&&!/^(?:[a-f0-9]{2})+$/i.test(s.replace(/\s/g,'')))throw Error()
+  const bytes=cmd==='hex'?Uint8Array.from(s.replace(/\s/g,'').match(/../g),v=>parseInt(v,16)):Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+  return new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+ }catch{fail('Не удалось прочитать '+cmd+'. Проверь формат, пробелы и имя файла.')}
+}
+function pipeline(line){
+ const read=new Set(),awards=new Set()
+ let rows=null,decoded=false
+ const parts=line.split('|')
+ function file(n){
+  n=(n||'').replace(/^\.\//,'').toLowerCase()
+  if(!Object.hasOwn(t.f,n))fail(n?'Файл «'+n+'» не найден. Проверь имя через ls.':'Укажи имя файла. Список покажет ls.')
+  read.add(n);return t.f[n].split('\n')
+ }
+ for(const part of parts){
+  const words=part.match(/"[^"]*"|'[^']*'|\S+/g)?.map(x=>x.replace(/^"(.*)"$|^'(.*)'$/,'$1$2'))||[]
+  const c=words.shift()?.toLowerCase()
+  if(!c)fail('После | нужна команда.')
+  const source=()=>{
+   if(words.length>(rows===null?1:0))fail('Лишний аргумент. Проверь синтаксис через help '+c+'.')
+   return rows??file(words[0])
+  }
+  if(c==='cat'){awards.add('run');
+   if(rows!==null||!words.length)fail('Формат: cat файл')
+   rows=words.flatMap(file)
+  }else if(c==='grep'){
+   let invert=false,count=false
+   while(/^-[vci]+$/.test(words[0])){let f=words.shift();invert ||= f.includes('v');count ||= f.includes('c')}
+   let pattern=words.shift()?.toLowerCase()
+   if(!pattern)fail('Формат: grep текст файл')
+   const filtered=source().filter(x=>x.toLowerCase().includes(pattern)!==invert)
+   if(filtered.length)awards.add('grep')
+   rows=count?[String(filtered.length)]:filtered
+  }else if(c==='wc'){
+   if(words[0]==='-l')words.shift()
+   rows=[String(source().length)]
+  }else if(c==='cut'){
+   const col=Number(words.shift())
+   if(!Number.isInteger(col)||col<1)fail('Формат: cut номер_столбца файл')
+   rows=source().map(x=>x.trim().split(/\s+/)[col-1]??'')
+  }else if(c==='sort')rows=source().slice().sort()
+  else if(c==='uniq')rows=source().filter((x,i,a)=>!i||x!==a[i-1])
+  else if(['b64','hex','url'].includes(c)){
+   if(rows!==null&&words.length)fail('После | достаточно команды '+c+' без текста.')
+   if(rows===null&&!words.length)fail('Укажи текст или файл после '+c+'.')
+   const str=words.join(' ')
+   const values=rows??(Object.hasOwn(t.f,str.toLowerCase().replace(/^\.\//,''))?file(str):[str])
+   rows=values.map(v=>{
+    const value=decode(c,v.trim())
+    awards.add('decode')
+    return value
+   })
+  }else fail('Команда «'+c+'» не найдена. Введи help.')
+ }
+ if(parts.length>1)awards.add('pipe')
+ w.read=[...new Set([...w.read,...read])]
+ 
+ awards.forEach(give);refresh();save()
+ out(rows.length?rows.join('\n'):'Совпадений нет.',rows.length?'':'mu')
+}
+let z,audio
+const land=['...##','##.##','#....']
+const layers=['base','dots','fog','title','grid']
+const frames=[100,101,102,102,103,104]
+function sound(seq){
+ try{
+  audio??=new AudioContext();audio.resume()
+  ;[...seq].forEach((letter,i)=>{
+   const at=audio.currentTime+i*.17,o=audio.createOscillator(),v=audio.createGain()
+   o.type='triangle';o.frequency.value=({C:262,D:294,E:330,F:349,G:392,A:440,B:494,K:100,H:1320,S:320})[letter]||520
+   o.connect(v);v.connect(audio.destination);v.gain.setValueAtTime(.15,at);v.gain.exponentialRampToValueAtTime(.0001,at+.15)
+   o.start(at);o.stop(at+.16)
+  })
+ }catch{}
+}
+function view(){
+ switch(S.cur){
+ case 0:return 'SCORE   '+String(z.score).padStart(3,'0')+'   / 255     '+z.hits+' из 2 ударов\n'+Array.from({length:8},(_,i)=>(z.score&(128>>i))?'▣':'□').join(' ')
+ case 1:return 'FM  '+['A','B','C'].map(v=>z.channel===v?'['+v+']':v).join('   ')+'   '+(z.sent||'· · ·')+'\n▁▃▂▅▆▃▅▂▁▃▇▆▂▃▅▂▂▃▇▅▂▁▂▅▁'
+ case 2:return land.map((r,y)=>[...r].map((v,x)=>x===z.x&&y===z.y?'R':x===4&&y===2?'X':v).join('  ')+'    '+(['ROVER',z.path||'—',''][y])).join('\n')
+ case 3:return 'SCENE   '+z.scene+'\n'+t.f[z.scene]
+ case 4:return 'A '+z.a+'   B '+z.b+'   C '+z.c+'\nOUT   '+(z.mix||'—')
+ case 5:return 'bridge   '+z.bridge+'\nscore    '+z.score+'    weather   '+z.weather
+ case 6:return layers.map(n=>(z.on.includes(n)?'▣ ':'□ ')+n).join('  ')+'\n'+(w.win?'✦    ·   ✧     ✦    ·      ✧':'Видимых слоёв  '+z.on.length)
+ case 7:return 'TIME   '+z.ms+' ms     FRAME   '+frames[(z.ms-4000)/40]+'\n'+frames.map((n,i)=>i===(z.ms-4000)/40?'['+n+']':' '+n+' ').join('')
+ case 8:return 'DATA   '+(z.blob||'—')+'\n'+z.blob.length+' из 12 знаков'
+ case 9:return 'A   '+clock(z.a)+'    B   '+clock(z.b)+'\nMASTER   12:00:00'
+ case 10:return z.ports.map((p,i)=>(i+1)+' '+p).join('  ')+'\n1 bass   2 voice   3 video   4 light'
+ case 11:return '03  GOTO '+z.dest+'   →   '+t.f['flight.bot'].split('\n')[z.dest-1]+'\nГруз   '+(z.cargo.join(' + ')||'—')
+ case 12:return 'DRUM   '+(z.track||'—')+'\n'+(z.track||'......').split('').map(l=>({K:'▃',H:'▇',S:'▅'})[l]||'▁').join(' ')
+ case 13:return z.grid.map((r,i)=>(i+1)+'   '+[...r].map(c=>c==='1'?'■':'·').join('  ')).join('\n')
+ case 14:return 'SYNTH   '+(z.notes||'—')+'\n▏C ▕ D ▕ E ▕ F ▕ G ▕ A ▕ B ▕'
+ case 15:return 'SCENE   '+z.scene+'\nCUE   '+z.ms+' ms     QUEUE   '+(z.queue||'—')
+ }
+}
+function clock(d){return new Date(43200000+d*1000).toISOString().slice(11,19)}
+function sync(){
+ if(S.cur===5)t.f['now.sav']=Object.entries(z).map(([k,v])=>k+'='+v).join('\n')
+ if(S.cur===11)t.f['flight.bot']=t.f['flight.bot'].replace(/GOTO \d+/,'GOTO '+z.dest)
+}
+function done(message){
+ w.win=true
+ if(!S.done.includes(S.cur))S.done.push(S.cur)
+ give('flag');if(S.cur>=8)give('hard');if(S.done.length>=8)give('half');if(S.done.length===16)give('all')
+ drawList()
+ out('✓ '+message+'   FLAG{'+t.tag+'}','ok')
+ out(t.why)
+ out(S.done.length===16?'Все 16 флагов собраны! Коллекция во вкладке «Система».':'next — следующая миссия · retry — повторить','c')
+}
+function act(c,a){
+ const [p,q]=a
+ const need=(ok,msg='Проверь формат команды через help.')=>{if(!ok)fail(msg)}
+ const same=(goal,yes,no)=>goal?done(yes):out(no,'er')
+ const file=n=>{need(Object.hasOwn(t.f,n),'Нет такого файла. Введи ls.');return t.f[n]}
+ const num=(v,min,max)=>need(/^[+-]?\d+$/.test(v)&&+v>=min&&+v<=max,'Допустимы целые числа от '+min+' до '+max+'.')
+ need(t.ops.split('\n').some(row=>row.split(' ')[0]===c),'Эта команда здесь недоступна. Введи help.')
+ const count=t.ops.split('\n').find(row=>row.startsWith(c+' ')).split(' —')[0].split(' ').length-1
+ if(c!=='join')need(a.length===count)
+ switch(S.cur){
+ case 0:{
+  const points={star:7,coin:3,ring:5,ball:2}
+  need(Object.hasOwn(points,p),'Нет такой мишени. Посмотри cat points.txt.')
+  need(z.hits<2,'Комбо закончилось. Начни заново через retry.')
+  const sum=z.score+points[p];z.score=sum%256;z.hits++;out(sum+' → '+z.score+' на табло')
+  if(z.hits===2)same(!z.score,'Открыт секретный уровень.','Комбо завершено. Нужно ровно 0. Введи retry.')
+  break}
+ case 1:
+  if(c==='tune'){need(/^[abc]$/.test(p),'Есть только A, B и C.');z.channel=p.toUpperCase();out('В эфире канал '+z.channel)}
+  else{need(z.channel==='B','Это другой канал.');need(/^[a-z]{1,14}$/.test(p));z.sent=p.toUpperCase();same(p==='midnight','Эфир перехвачен.','Помехи. Проверь порядок фрагментов.')}
+  break
+ case 2:
+  if(c==='program'){need(/^[udlr]{1,8}$/.test(p),'Нужны от 1 до 8 букв U D L R.');z.path=p.toUpperCase();z.x=z.y=0;out('В памяти '+z.path)}
+  else{
+   need(z.path,'Сначала введи программу.')
+   z.x=z.y=0
+   for(const [i,d] of [...z.path].entries()){
+    const [dx,dy]=({U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]})[d]
+    if(land[z.y+dy]?.[z.x+dx]!=='.')return out('Столкновение на шаге '+(i+1)+'. Перепиши маршрут.','er')
+    z.x+=dx;z.y+=dy
+    if(z.x===4&&z.y===2)return done('Чип получен.')
+   }
+   out('Маршрут закончился раньше цели.','er')
+  }break
+ case 3:
+  if(c==='load'){file(p);need(p.endsWith('.scene'),'Это не сцена.');z.scene=p;out('Сцена загружена.')}
+  else same(file(z.scene).startsWith('ending'),'Скрытый финал запущен.','Эта сцена не содержит финал.')
+  break
+ case 4:
+  if(c==='flip'){need(/^[abc]$/.test(p));z[p]=[...z[p]].reverse().join('');z.mix='';out('Дорожка '+p+' → '+z[p])}
+  else{need([...p].sort().join('')==='abc','Нужны все три буквы по одному разу.');z.mix=[...p].map(k=>z[k]).join('');out(z.mix);same(z.mix==='MOONLIGHT','Трек восстановлен.','Проверь порядок и направление.')}
+  break
+ case 5:
+  if(c==='diff'){const x=file(p).split('\n'),y=file(q).split('\n');out(x.map((r,i)=>r===y[i]?'':r+' → '+y[i]).filter(Boolean).join('\n')||'Версии совпадают.')}
+  else if(c==='set'){need(Object.hasOwn(z,p)&&/^[a-z0-9]{1,10}$/.test(q),'Проверь поле и значение.');z[p]=q;out('now.sav · '+p+'='+q)}
+  else same(z.bridge==='open'&&z.score==='98'&&z.weather==='sun','Остров открыт.','Проверь мост, погоду и очки. Исходная копия доступна через retry.')
+  break
+ case 6:
+  if(c==='render')same(z.on.slice().sort().join()==='base,dots','Созвездие проявилось.','Проверь набор видимых слоёв.')
+  else{need(layers.includes(p),'Имена слоёв есть в layers.txt.');z.on=z.on.filter(n=>n!==p);if(c==='show')z.on.push(p);out(p+(c==='show'?' включён':' скрыт'))}
+  break
+ case 7:
+  if(c==='snap')same(z.ms===4120,'В кадре спрятан флаг.','Здесь обычный кадр.')
+  else{const ms=c==='step'?z.ms+40:Number(p);need(ms>=4000&&ms<=4200&&ms%40===0,'Нет такой метки. Посмотри frames.log.');z.ms=ms;out('Кадр '+frames[(ms-4000)/40]+' · '+ms+' мс')}
+  break
+ case 8:
+  if(c==='join'){need(a.length>=1&&a.length<=6);z.blob=a.map(file).join('');out(z.blob)}
+  else{need(z.blob,'Сначала собери части.');const text=decode('b64',z.blob);out(text);same(text==='STARDUST','Открыт архив STARDUST.','Проверь порядок частей.')}
+  break
+ case 9:
+  if(c==='adjust'){need(p==='a'||p==='b');num(q,-60,60);z[p]+=Number(q);out(p+' → '+clock(z[p]))}
+  else same(!z.a&&!z.b,'Свет синхронизирован.','Расхождение A '+z.a+' с, B '+z.b+' с.')
+  break
+ case 10:
+  if(c==='swap'){num(p,1,4);num(q,1,4);const x=z.ports;[x[p-1],x[q-1]]=[x[q-1],x[p-1]];out('Поменяли '+p+' ↔ '+q)}
+  else{const n=z.ports.filter((v,i)=>v===['floor','speaker','screen','laser'][i]).length;same(n===4,'Сцена подключена.','На месте '+n+' из 4 приборов.')}
+  break
+ case 11:
+  if(c==='patch'){need(p==='3','Изменить можно только GOTO.');num(q,1,5);z.dest=+q;out('3 GOTO '+q)}
+  else{
+   let pc=1,log=[];const bag=new Set()
+   while(pc<=5&&!log.includes(pc)){log.push(pc);if(pc===5)break;if(pc===1)bag.add('red');if(pc===2)bag.add('blue');if(pc===4)bag.delete('blue');pc=pc===3?z.dest:pc+1}
+   z.cargo=[...bag];out(log.join(' → ')+(pc===5?' · LAND':' → '+pc+' · цикл'))
+   if(c==='run')same(pc===5&&bag.size===2,'Дрон сел с двумя грузами.',pc!==5?'Цикл не завершился.':'Потерян синий груз.')
+  }break
+ case 12:
+  if(c==='record'){need(/^[ksh]{1,16}$/.test(p),'Ритм состоит из букв K S H.');z.track=p.toUpperCase();out(z.track)}
+  else{need(z.track,'Сначала запиши дорожку.');sound(z.track);same(z.track==='KSHKHH','Точный ритм.','Проверь номера повторяющихся ударов.')}
+  break
+ case 13:{
+  const count=s=>s.split('1').length-1,r=z.grid.map(count),cols=[0,1,2,3].map(i=>count(z.grid.map(v=>v[i]).join('')))
+  if(c==='check')out('Строки    '+r.join('  ')+'\nСтолбцы   '+cols.join('  '))
+  else if(c==='toggle'){num(p,1,4);num(q,1,4);let row=[...z.grid[p-1]];row[q-1]=1-row[q-1];z.grid[p-1]=row.join('');out('Изменена точка '+p+', '+q)}
+  else same([...r,...cols].every(v=>v%2===0)&&z.grid.join('')==='0110100110010110','Матрица восстановлена.','Проверь чётность. Нужна одна правка исходной матрицы.')
+  break}
+ case 14:need(/^[a-g]{1,12}$/.test(p),'Ноты A–G, без пробелов.');z.notes=p.toUpperCase();sound(z.notes);same(z.notes==='CEGAC','Синтезатор узнал мелодию.','Проверь порядок и ноты.');break
+ case 15:
+  if(c==='load'){file(p);need(p.endsWith('.show'));z.scene=p;out(file(p))}
+  else if(c==='seek'){num(p,0,60000);z.ms=+p;out('Таймер '+z.ms+' мс')}
+  else if(c==='queue'){need(/^[a-z]{1,12}$/.test(p));z.queue=p.toUpperCase();out('В очереди '+z.queue)}
+  else{need(z.scene==='.night.show','Загружен обычный финал.');need(z.queue==='NOVA','Проверь команду из журнала.');need(z.ms===7500,'Метка CUE не совпала.');sound('CEGAC');done('Ночное шоу запущено!')}
+ }
+}
+const art=[
+'011111110/122222221/121111121/120101021/122222221/011111110/011010110/122222221/111111111',
+'000010000/010010010/100010001/101020101/100010001/010010010/000101000/001111100/010000010',
+'000020000/000010000/011111110/110000011/110200211/110000011/011111110/001000100/011000110',
+'111111111/112222211/111222111/110020011/110000011/100010001/100111001/101111101/111111111',
+'000011110/000110010/000100010/000100010/000102220/022202220/022200000/000000000',
+'111111110/112222101/112220101/111111111/110000011/101111101/101111101/101111101/111111111',
+'020000000/222000200/020000000/000010000/000111000/001111100/000111000/000010020',
+'111111111/120000021/100100001/120110021/100111001/120110021/100100001/120000021/111111111',
+'011111110/011121110/011211110/011121110/011211110/011121110/011222110/011202110/011111110',
+'001111100/010000010/100010001/100010001/100022201/100000001/100000001/010000010/001111100',
+'010010010/020010010/020010020/010010020/010010010/010020010/010020010/010010010',
+'111000111/020000020/010000010/011111110/001222100/001111100/010000010/110000011',
+'000010000/001010010/001010010/101110111/212121212/101110111/001010010/001010010/000010000',
+'011101110/010101010/011101110/000000000/011102220/010102020/011102220',
+'111111111/101010101/101010101/101010101/111111111/121212121/121212121/111111111',
+'000020000/010020010/001000100/000111000/220121022/000111000/001000100/010020010/000020000']
+function icon(){
+ let svg=''
+ art[S.cur].split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='0')svg+='<rect x="'+(x*5)+'" y="'+(y*5)+'" width="4.7" height="4.7" fill="'+(v==='1'?'currentColor':'#ffe491')+'"/>'}))
+ return '<svg viewBox="0 0 45 45" aria-hidden="true">'+svg+'</svg>'
+}
+function refresh(){
+ sync();save()
+ $('count').textContent=S.done.length+' / 16'
+ $('sign').textContent='~ $'
+ $('panel').style.setProperty('--accent',w.win?'#7ee787':['#90baff','#fa98c6','#7ce2ce','#c4a4ff'][S.cur%4])
+ $('panel').innerHTML=icon()+'<div><b>'+t.tag+' / '+(w.win?'✓ ФЛАГ ПОЛУЧЕН':'ПОДКЛЮЧЕНО')+'</b><pre>'+H(view())+'</pre></div>'
+ $('fl').innerHTML=[['Сеанс · '+t.t,view()],['Команды',t.ops],['Файлы · ls',files().filter(n=>!n.startsWith('.')||w.all).join('\n')],['Мои флаги',S.done.map(i=>'⚑ '+TK[i].tag+'  ·  '+TK[i].t).join('\n')||'Пока пусто.']].map(([a,b],i)=>'<div class="fl '+CL[i]+'"><h4>'+H(a)+'</h4><pre>'+H(b)+'</pre></div>').join('')
+}
+function pick(k,initial=false){
+ S.cur=k;t=JSON.parse(JSON.stringify(TK[k]));w=S.work[k]??={read:[],win:false,z:t.start};z=w.z
+ historyList=[];cursor=0;draft='';input.value='';term.replaceChildren()
+ go(1);drawList();refresh();$('p2').scrollTop=0
+ $('goal').innerHTML='<b>'+String(k+1).padStart(2,'0')+' · '+t.t+'<button id="gh">'+ic('bulb',15)+'Подсказка</button></b><span>'+H(t.goal)+'</span>'
+ $('gh').onclick=()=>{out(t.h,'u');input.focus()}
+ $('goal').scrollTop=0
+ if(w.win){out('✓ FLAG{'+t.tag+'} · '+t.why,'ok');out('next — дальше · retry — повторить','c')}
+ else{
+  out('guest@'+t.tag.toLowerCase()+'  ~  '+files().filter(n=>!n.startsWith('.')).join('   '),'ok')
+  out(t.ops,'c')
+  if(k===0)out('Введи cat points.txt и нажми Enter. Узнай, сколько очков даёт каждая мишень.')
+  out('ls — файлы · cat имя — читать · help — справка · retry — заново','mu')
+ }
+ if(!initial||innerWidth>900)input.focus({preventScroll:true})
+ if(innerWidth>900)document.querySelector('.tk.cur').scrollIntoView({block:'nearest'})
+}
+function sh(line){
+ const raw=line.trim().replace(/^\$\s*/,'')
+ if(!raw)return
+ out('$ '+raw,'c')
+ const [c,...a]=raw.toLowerCase().split(/\s+/)
+ try{
+  if(c==='retry'){delete S.work[S.cur];return pick(S.cur)}
+  if(c==='next'){
+   for(let i=1;i<16;i++){const j=(S.cur+i)%16;if(!S.done.includes(j))return pick(j)}
+   return out('Других незавершённых миссий нет. Выбери цель или введи retry.')
+  }
+  if(c==='help')return out(t.ops+'\n\nls [-a] · cat файл · grep текст файл · sort · uniq · cut N · wc\nb64 · hex · url · hint · status · clear · retry · next\nПример цепочки: grep OK log.txt | sort | cut 2\nСтрелки ↑ ↓ листают историю. Подробности в справочнике.','c')
+  if(c==='clear')return term.replaceChildren()
+  if(c==='hint')return out(t.h,'u')
+  if(c==='status')return out(view())
+  if(c==='ls'){
+   if(a.length&&a.join(' ')!=='-a')fail('Используй ls или ls -a.')
+   if(a.length)w.all=true
+   return out(files().filter(n=>a.length||!n.startsWith('.')).join('   '),'ok')
+  }
+  if(['cat','grep','wc','sort','cut','uniq','b64','hex','url'].includes(c))return pipeline(raw)
+  if(w.win)return out('Миссия пройдена. Введи next или retry.')
+  act(c,a)
+ }catch(e){out(e.message,'er')}
+ finally{refresh()}
+}
+$('prompt').onsubmit=e=>{
+ e.preventDefault();const line=input.value.trim();if(!line)return
+ if(historyList.at(-1)!==line)historyList.push(line)
+ cursor=historyList.length;draft='';input.value='';sh(line);input.focus()
+}
+input.onkeydown=e=>{
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault();if(cursor===historyList.length)draft=input.value
+ cursor=Math.min(historyList.length,Math.max(0,cursor+(e.key==='ArrowUp'?-1:1)))
+ input.value=historyList[cursor]??draft;input.setSelectionRange(input.value.length,input.value.length)
+}
+term.onclick=()=>{if(!window.getSelection().toString())input.focus()}
+$('rs').onclick=()=>{if(confirm('Стереть прогресс и все пины?')){S=blank();fresh.clear();$('pb').classList.remove('dot');drawPins();pick(0)}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pm').classList.remove('on')})
+$('px').setAttribute('aria-label','Закрыть')
+drawPins();pick(S.cur,true)
+</script></body></html>
