@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adele Labs · Ночная смена · CTF</title>
+<title>Adele Labs · Практикум по информатике</title>
 <style>
 :root{--bg:#f2f3f5;--card:#fff;--tx:#1b1b1f;--mu:#6f7380;--bd:#e7e9ee;--dot:#d3d6de;--chip:#f4f5f8;--btn:#16171a;--btx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}}
@@ -32,7 +32,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) 
 .scr-in{height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#0f1219;--card:#181c25;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--chip:#232834;--btn:#f2f3f5;--btx:#16171a;color:var(--tx)}
 .base{flex:none;width:104%;height:16px;border-radius:2px 2px 20px 20px;background:linear-gradient(#e3e6ec,#a9afbc);box-shadow:0 8px 14px #0003}
 .wbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#141720;border-bottom:1px solid var(--bd);flex:none}
-.wbar:after{content:"ctf / offline";margin-left:auto;color:var(--mu);font:12px ui-monospace,Menlo,monospace}
+.wbar:after{content:"offline";margin-left:auto;color:var(--mu);font:12px ui-monospace,Menlo,monospace}
 .wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840;margin-right:10px}
 .wt{border:0;background:transparent;color:var(--mu);border-radius:8px;padding:5px 12px;display:flex;gap:6px;align-items:center;font-size:13px}.wt.on{background:var(--chip);color:var(--tx)}
 .wmain{flex:1;min-height:0}.wmain .pane{height:100%;background:transparent;border-radius:0;padding:14px}
@@ -127,18 +127,33 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) 
 #panel pre{font:600 15px/1.35 ui-monospace,monospace;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:600px){#panel{gap:12px;padding:10px}#panel>svg{width:44px}#panel pre{font-size:12px}#panel b{font-size:10px}}
 @media(max-height:560px){#panel{padding:4px}#panel pre{font-size:11px;line-height:1.15}#panel svg{width:32px}#panel b{display:none}#goal span{display:block;font-size:12px}#goal{max-height:24%}}
+
+body[data-tab="1"] #p1{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"goal goal" "brief panel" "brief term" "brief prompt"}
+#goal{grid-area:goal;max-height:none}#brief{grid-area:brief}#panel{grid-area:panel}#term{grid-area:term;min-height:0}#prompt{grid-area:prompt}
+.guide{background:#1e2430;border-radius:12px;padding:14px;overflow:auto;line-height:1.45;font-size:14px;overflow-wrap:anywhere;scrollbar-color:#475064 transparent}
+.guide h3,#panel b{color:#fada88;letter-spacing:.04em;font:600 13px system-ui;text-transform:uppercase;margin:16px 0 6px}
+.guide h3:first-child,#panel b{margin:0}
+.guide p{margin:4px 0}.guide pre,#panel pre{font:14px/1.45 monospace;background:#121721;border-radius:8px;white-space:pre-wrap;padding:9px;margin:6px 0;overflow-wrap:anywhere}
+.guide pre b,.guide code{color:#93ceff;font:600 14px monospace}
+#panel{display:block;background:#182e2c;padding:10px 14px;border:1px solid #2a534c}
+#panel b{color:#86e5b3}#panel pre{margin:4px 0 0;padding:0;background:none;color:#eefbf7}
+#fl .guide{flex:none}#goal span{display:block}.guide h3{line-height:1.3}
+@media(max-width:700px){
+body[data-tab="1"] #p1{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(80px,36%) auto minmax(64px,1fr) auto;grid-template-areas:"goal" "brief" "panel" "term" "prompt"}
+#panel{padding:7px 10px}#panel pre{font-size:13px;line-height:1.2}.guide{padding:10px;font-size:13px}.guide h3{margin-top:10px}.guide pre{font-size:13px}#panel b{font-size:11px}}
+@media(max-height:520px){body[data-tab="1"] #p1{grid-template-rows:auto auto minmax(70px,1fr) auto;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-areas:"goal goal" "brief panel" "brief term" "brief prompt"}#panel{padding:4px}#panel b{display:none}#panel pre{font-size:11px}}
 </style></head><body data-tab="1">
-<header><div class="brand"><svg class="i mk" id="mk" viewBox="0 0 24 24"></svg><div><b>Adele Labs</b><small>Ночная смена · CTF</small></div></div>
+<header><div class="brand"><svg class="i mk" id="mk" viewBox="0 0 24 24"></svg><div><b>Adele Labs</b><small>Практикум по информатике</small></div></div>
 <button class="pill" id="rs" aria-label="Сбросить прогресс"></button><button class="pill" id="pb"></button></header>
 <main>
-<section class="pane nb" id="p0"><h2>Миссии <span id="count"></span></h2><div id="tl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+<section class="pane nb" id="p0"><h2>Задания <span id="count"></span></h2><div id="tl" style="display:flex;flex-direction:column;gap:10px"></div></section>
 <div class="stagew"><div class="lap"><div class="lid"><div class="scr"><div class="scr-in">
 <div class="wbar"><i></i><i></i><i></i><button class="wt" data-n="1"></button><button class="wt" data-n="2"></button><button class="wt" data-n="3"></button></div>
 <div class="wmain">
 
-<section class="pane" id="p1"><div class="goal" id="goal"></div><div id="panel"></div><div id="term" role="log" aria-label="Вывод терминала" tabindex="0"></div>
+<section class="pane" id="p1"><div class="goal" id="goal"></div><div id="brief" class="guide" tabindex="0"></div><div id="panel"></div><div id="term" role="log" aria-label="Вывод терминала" tabindex="0"></div>
 <form class="inp" id="prompt"><span id="sign">$</span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="512" enterkeyhint="go" aria-label="Ввести команду" placeholder="Введи команду…"><button type="submit" aria-label="Выполнить введённую команду">Enter ↵</button></form></section>
-<section class="pane" id="p3"><input id="q" type="search" placeholder="Поиск по справочнику" aria-label="Поиск по справочнику"><div id="ref"><details><summary>Ночная смена · как играть</summary><div><p>Ты на ночной репетиции фестиваля. Организаторы оставили 16 флагов в автоматах, роботах и сценическом оборудовании. Введи команду и нажми Enter. Консоль управляет только вымышленными устройствами игры. Флаг засчитывается автоматически, как только цель достигнута.</p></div></details><details><summary>Команды текущей миссии</summary><div><p>Введи <code>help</code> или посмотри вкладку «Система». Например, если указано <code>hit предмет</code>, замени слово «предмет» именем мишени. Сами команды вводи латиницей.</p></div></details><details><summary>Файлы и скрытые имена</summary><div><p><code>ls</code> показывает файлы, <code>ls -a</code> включает скрытые. <code>cat имя</code> читает файл. Можно указать несколько имён через пробел. <code>wc файл</code> считает строки.</p></div></details><details><summary>Отбор и сортировка</summary><div><p><code>grep OK файл</code> находит строки с OK. Для точного поиска буквы между пробелами введи <code>grep " B " файл</code>. Ключ -v исключает совпадения. <code>sort</code> сортирует строки, <code>uniq</code> убирает соседние повторы, <code>cut 2</code> берёт второе слово.</p></div></details><details><summary>Цепочки</summary><div><p>Знак | передаёт результат следующей команде. Например, <code>grep OK log.txt | sort | cut 2</code> отберёт строки OK, упорядочит их и оставит второе слово каждой строки. Имя файла указывают в первой команде.</p></div></details><details><summary>Кодировки</summary><div><p><code>hex</code> переводит пары символов 0–9 и A–F в текст, <code>url</code> снимает запись вида %41, <code>b64</code> декодирует Base64. Можно передать имя файла, текст или результат через |.</p></div></details><details><summary>Управление</summary><div><p><code>hint</code> — подсказка, <code>status</code> — показания прибора, <code>clear</code> — очистка экрана. <code>retry</code> начинает миссию заново, сохраняя награды. <code>next</code> переходит к следующей нерешённой миссии. Стрелки вверх и вниз листают историю.</p></div></details></div><div id="nf" hidden>Ничего не найдено</div></section><section class="pane" id="p2"><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+<section class="pane" id="p3"><input id="q" type="search" placeholder="Поиск по справочнику" aria-label="Поиск по справочнику"><div id="ref"><details><summary>Как выполнять задания</summary><div><p>Прочитай цель, входные данные и правила. Во вкладке «Условие» их можно открыть на весь экран. Введи команду латинскими буквами и нажми Enter. Слова «число», «имя» и «файл» заменяй конкретными значениями. Команды работают внутри тренажёра. Примеры объясняют запись команды и могут не подходить для решения.</p></div></details><details><summary>Файлы и скрытые имена</summary><div><p><code>ls</code> показывает файлы, <code>ls -a</code> включает скрытые. <code>cat имя</code> читает файл. Можно указать несколько имён через пробел. <code>wc файл</code> считает строки.</p></div></details><details><summary>Отбор и сортировка</summary><div><p><code>grep OK файл</code> находит строки с OK. Для точного поиска буквы между пробелами введи <code>grep " B " файл</code>. Ключ -v исключает совпадения. <code>sort</code> сортирует строки, <code>uniq</code> убирает соседние повторы, <code>cut 2</code> берёт второе слово.</p></div></details><details><summary>Цепочки</summary><div><p>Знак | передаёт результат следующей команде. Например, <code>grep OK log.txt | sort | cut 2</code> отберёт строки OK, упорядочит их и оставит второе слово каждой строки. Имя файла указывают в первой команде.</p></div></details><details><summary>Кодировки</summary><div><p><code>hex</code> переводит пары символов 0–9 и A–F в текст, <code>url</code> снимает запись вида %41, <code>b64</code> декодирует Base64. Можно передать имя файла, текст или результат через |.</p></div></details><details><summary>Управление</summary><div><p><code>hint</code> — подсказка, <code>status</code> — показания прибора, <code>clear</code> — очистка экрана. <code>retry</code> начинает задание заново, сохраняя награды. <code>next</code> переходит к следующему нерешённому заданию. Стрелки вверх и вниз листают историю.</p></div></details></div><div id="nf" hidden>Ничего не найдено</div></section><section class="pane" id="p2"><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></section>
 </div></div></div></div><div class="base"></div></div></div>
 </main>
 <nav id="nav"></nav>
@@ -149,22 +164,22 @@ const P={term:'<path d="M4 5h16v14H4zM8 10l3 2-3 2M13 15h4"/>',search:'<circle c
 const ic=(n,s=18)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}">${P[n]}</svg>`;
 const $=id=>document.getElementById(id),H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CL=['ev','say','mem','rep','dev','cg','ord'];
-const TK=[{"t": "Автомат 256", "d": "Используй переполнение счётчика", "tag": "ARCADE", "goal": "На табло 246 очков. Заставь счётчик обнулиться ровно за два удара. Сброс питания стирает комбо.", "f": {"cabinet.ini": "counter_bits = 8\nmin = 0\nmax = 255\nafter_max = 0\nbonus_stage = 0", "points.txt": "coin  +3\nstar  +7\nring  +5\nball  +2"}, "ops": "hit предмет — ударить по мишени", "h": "После 255 сразу идёт 0. Сколько очков не хватает до 256? Проверь points.txt.", "why": "В восьми разрядах помещаются числа от 0 до 255. При 246 + 7 + 3 табло возвращается к нулю. Два кольца тоже подходят.", "start": {"score": 246, "hits": 0}}, {"t": "Чужая волна", "d": "Перехвати эфир пиратского радио", "tag": "RADIO", "goal": "В записи три передачи. Собери фразу канала B по номерам и отправь её в эфир.", "f": {"air.log": "03 B HT\n01 C SO\n02 B DNIG\n01 A SUN\n01 B MI\n02 C NG\n02 A SET"}, "ops": "tune буква — выбрать канал A, B или C\nsend фраза — передать собранное слово", "h": "Оставь строки с пробелами вокруг B. Отсортируй по номеру, возьми третье слово каждой строки.", "why": "Части MI, DNIG и HT нужно читать в порядке номеров. Положение строки в записи не гарантирует порядок передачи.", "start": {"channel": "A"}}, {"t": "Робот за кулисами", "d": "Перепрограммируй маршрут курьера", "tag": "ROVER", "goal": "Перехвати управление роботом R и забери спрятанный чип X. Стены отмечены #. Сохрани маршрут в памяти и запусти его.", "f": {"route.txt": "U вверх   D вниз   L влево   R вправо\nПамять на 8 шагов. Каждый запуск начинается со старта."}, "ops": "program путь — записать до 8 букв U D L R слитно\nrun — запустить робота", "h": "Сначала пройди по верхней дорожке до поворота. После стены робот остановится на последней свободной клетке.", "why": "Маршрут RRDDRR обходит обе стены. Робот выполняет записанную последовательность буквально.", "start": {"path": "", "x": 0, "y": 0}}, {"t": "Невидимая сцена", "d": "Верни вырезанный финал игры", "tag": "STAGE", "goal": "В папке игры есть скрытые сцены. Найди ту, где стоит метка ending, и поставь её вместо обычной заставки.", "f": {"menu.scene": "intro / title", "credits.scene": "roll / names", ".garden.scene": "demo / garden", ".orbit.scene": "ending / lost moon", ".cache": "empty"}, "ops": "ls -a — показать скрытые имена\nload имя — загрузить сцену\nplay — показать сцену", "h": "Имена скрытых файлов начинаются с точки. Через cat можно прочесть два файла за раз.", "why": "Обычный список пропускает имена с точкой. Их всё ещё можно прочитать, что и позволило найти скрытый финал.", "start": {"scene": "menu.scene"}}, {"t": "Плёнка задом наперёд", "d": "Восстанови спрятанный джингл", "tag": "TAPE", "goal": "Три дорожки записаны вразнобой. Разверни нужные фрагменты и собери фразу MOONLIGHT.", "f": {"studio.txt": "flip разворачивает ровно одну дорожку.\nВ микс входят все три дорожки по одному разу."}, "ops": "flip буква — развернуть дорожку\nmix три_буквы — склеить дорожки в заданном порядке", "h": "Раздели слово на фрагменты по три буквы. Сопоставь начало и конец с дорожками.", "why": "OOM превращается в MOO, THG в GHT. Между ними остаётся NLI. Порядок дорожек B, C, A.", "start": {"a": "THG", "b": "OOM", "c": "NLI"}}, {"t": "Остров из бета-версии", "d": "Попади на остров из старой версии", "tag": "SAVE", "goal": "В новой игре убрали мост на секретный остров, но сохранили настройку. Сравни сохранения и верни только настройку моста, сохранив текущие очки и погоду.", "f": {"old.sav": "bridge=open\nscore=12\nweather=rain", "now.sav": "bridge=closed\nscore=98\nweather=sun"}, "ops": "diff файл файл — сравнить версии\nset поле значение — изменить рабочую копию\nresume — проверить сохранение", "h": "Сравни две версии через diff. Меняется только параметр bridge.", "why": "Старые значения score и weather затёрли бы прогресс. Для перехода на остров достаточно вернуть один параметр.", "start": {"bridge": "closed", "score": "98", "weather": "sun"}}, {"t": "Под афишей", "d": "Сними лишние слои плаката", "tag": "POSTER", "goal": "В исходнике афиши спрятано созвездие. Оставь видимыми только фон и звёзды и выведи результат на экран.", "f": {"layers.txt": "01  base   тёмный фон\n02  dots   звёзды\n03  fog    туман\n04  title  реклама\n05  grid   сетка редактора"}, "ops": "hide имя — скрыть слой\nshow имя — вернуть слой\nrender — вывести афишу", "h": "В списке слоёв второй столбец содержит имена. Не трогай base и dots.", "why": "Туман, реклама и сетка закрывали рисунок, но сами звёзды сохранились на отдельном слое.", "start": {"on": ["base", "dots", "fog", "title", "grid"]}}, {"t": "Кадр-призрак", "d": "Поймай вставку в видеопотоке", "tag": "FRAME", "goal": "В ролик вставили один лишний кадр. Найди повтор номера в журнале, остановись на втором экземпляре и сохрани его.", "f": {"frames.log": "time_ms  frame\n4000  100\n4040  101\n4080  102\n4120  102\n4160  103\n4200  104"}, "ops": "seek время — перейти к метке в миллисекундах\nstep — вперёд на один кадр\nsnap — сохранить кадр", "h": "Два кадра с одним номером приходят в разное время. У второго метка на 40 мс больше.", "why": "Кадр 102 повторяется в 4080 и 4120 мс. Содержимое спрятано во втором экземпляре.", "start": {"ms": 4000}}, {"t": "Потерянный архив", "d": "Склей рассыпавшийся файл", "tag": "ARCHIVE", "goal": "Части архива перепутаны, одна копия испорчена. Собери запись из исправных частей по порядку и открой её.", "f": {"index.txt": "03  OK   tail\n02  BAD  noise\n01  OK   head\n02  OK   core", "head": "U1RB", "core": "UkRV", "tail": "U1Q=", "noise": "WFhY"}, "ops": "join имена — склеить части через пробел\nunpack — прочитать собранный Base64", "h": "Сначала отбери строки OK и упорядочь их по номеру. join принимает имена из третьего столбца.", "why": "После склейки получается U1RBUkRVU1Q=. Декодирование даёт STARDUST.", "start": {"blob": ""}}, {"t": "Свет на крыше", "d": "Вызови секретную вспышку", "tag": "CLOCK", "goal": "Скрытый режим проявляется, если оба прожектора вспыхнут ровно в полдень. Часы сцены идут точно, а A и B сбились.", "f": {"sync.log": "master 12:00:00\nA      11:59:54\nB      12:00:09"}, "ops": "adjust буква секунды — сдвинуть часы на число со знаком\nflash — одновременно включить прожекторы", "h": "Отстающие часы нужно перевести вперёд, спешащие назад. Используй поправку в секундах.", "why": "Первый прожектор отстаёт на шесть секунд. Второй спешит на девять.", "start": {"a": -6, "b": 9}}, {"t": "Разводка сцены", "d": "Перенаправь сигналы между приборами", "tag": "PATCH", "goal": "В микшере перепутаны кабели. Соедини каждый источник с его прибором. Можно менять местами два штекера.", "f": {"plan.txt": "1  bass   → floor\n2  voice  → speaker\n3  video  → screen\n4  light  → laser"}, "ops": "swap N M — поменять штекеры местами\ntest — подать сигнал на все приборы", "h": "Фиксируй по одному месту слева направо. Номера разъёмов начинаются с 1.", "why": "Каждый обмен ставит один прибор на место. После трёх обменов последний разъём тоже совпадает с планом.", "start": {"ports": ["speaker", "screen", "laser", "floor"]}}, {"t": "Вечный цикл", "d": "Перепиши программу игрового дрона", "tag": "DRONE", "goal": "Дрон зациклился. Даже если вывести его из цикла, он сбросит чип. Измени один переход, чтобы дрон сел с обоими грузами.", "f": {"flight.bot": "1 PICK red\n2 PICK blue\n3 GOTO 2\n4 DROP blue\n5 LAND"}, "ops": "trace — пройти программу по шагам\npatch строка адрес — поменять цель GOTO\nrun — запустить изменённую программу", "h": "Строка 3 возвращает дрон назад. При переходе на 4 пропадёт синий груз.", "why": "Переход с третьей строки сразу на пятую завершает цикл и пропускает сброс синего груза.", "start": {"dest": 2, "cargo": []}}, {"t": "Ложный дубль", "d": "Собери запись из журнала событий", "tag": "REPLAY", "goal": "Проигрыватель дважды получил часть ударов барабана. Убери копии с одинаковым номером и запиши правильную последовательность букв.", "f": {"beat.log": "04 OK K\n02 OK S\n03 OLD X\n01 OK K\n02 OK S\n05 OK H\n03 OK H\n04 OK K\n06 OK H"}, "ops": "record буквы — записать ритм слитно\nlisten — проиграть дорожку", "h": "Отбери OK. Сначала sort, затем uniq и только потом cut 3. Одинаковые буквы с разными номерами нужны обе.", "why": "Строки 02 и 04 пришли дважды. Удары H в конце имеют разные номера и остаются в записи.", "start": {"track": ""}}, {"t": "Фальшивый пиксель", "d": "Найди спрятанную точку на экране", "tag": "PIXEL", "goal": "После сбоя изменился один пиксель. В каждой строке и каждом столбце должно гореть чётное число точек. Исправь рисунок.", "f": {"panel.txt": "1 светится, 0 погашен. Координаты отсчитываются сверху слева от 1.\nСначала строка, затем столбец."}, "ops": "check — посчитать огни по строкам и столбцам\ntoggle строка столбец — переключить точку\ndisplay — вывести исправленный рисунок", "h": "Пересечение нечётной строки и нечётного столбца указывает на сбой.", "why": "Третья строка и четвёртый столбец содержали нечётное число огней. Одна правка исправляет оба счётчика.", "start": {"grid": ["0110", "1001", "1000", "0110"]}}, {"t": "Скрытый трек", "d": "Восстанови звуковую дорожку из титров", "tag": "SUBTITLE", "goal": "В титрах спрятаны строки для синтезатора. Сними два слоя кодировки, извлеки ноты и исполни мелодию.", "f": {"sub.log": "03 FX  %34%37\n02 TXT  00\n01 FX  %34%33\n04 FX  %34%31\n02 FX  %34%35\n05 FX  %34%33", "format.txt": "FX / столбец 3 → URL → HEX → название ноты"}, "ops": "keys ноты — исполнить слитную последовательность A–G", "h": "Отбери FX. После сортировки возьми третий столбец, затем передай результат в url и hex.", "why": "Сначала %34%33 превращается в 43, затем HEX даёт C. Так восстанавливаются все пять нот.", "start": {"notes": ""}}, {"t": "Последний показ", "d": "Запусти альтернативную концовку фестиваля", "tag": "FINALE", "goal": "У шоу две концовки. Найди скрытый сценарий, загрузи его, собери команды LIVE по порядку и запусти их точно в момент CUE.", "f": {"show.txt": "Обычная версия.\nАльтернативные версии скрыты.\nCUE в секундах, таймер в миллисекундах.", "main.show": "DAY / стандартный финал", ".night.show": "NIGHT / альтернативный финал\nCUE = 7.5 s", "cue.log": "04 LIVE  41\n01 LIVE  4e\n02 TEST  5a\n03 LIVE  56\n02 LIVE  4f"}, "ops": "load имя — загрузить сценарий\nqueue слово — записать команду из HEX\nseek число — установить время в мс\nstart — запустить шоу", "h": "Проверь ls -a. Собери LIVE через sort, cut 3 и hex. Умножь время CUE на тысячу.", "why": "В ночном сценарии метка 7,5 секунды равна 7500 мс. Строки LIVE дают команду NOVA.", "start": {"scene": "main.show", "queue": "", "ms": 0}}];
-const PN=[['run','Архивист','Прочитай файл через cat','term'],['flag','Флаг добыт','Захвати один флаг','flag'],['grep','Следопыт','Найди строку через grep','search'],['pipe','Конвейер','Соедини команды через |','list'],['decode','Архивариус','Сними кодировку','file'],['half','Экватор','Собери 8 флагов','lock'],['hard','Пилот','Пройди сложную миссию','term'],['ref','Теоретик','Открой справочник','bulb'],['all','Мастер CTF','Собери все флаги','shield']]
+const TK=[{"t": "Переполнение счётчика", "d": "Получи 0 ровно за два сложения.", "goal": "Получи 0 ровно за два сложения.", "data": "Начало     246\nДиапазон   0–255\nПрибавки   2, 3, 5 или 7", "rule": "После 255 счёт продолжается с 0. Одну прибавку можно использовать дважды. Каждую команду вводи с новой строки.", "ops": "add число — прибавить к счётчику", "example": "add 2 при значении 255 даст 1.", "h": "Посчитай, сколько не хватает от 246 до 256. Раздели разницу на две разрешённые прибавки.", "why": "246 + 7 + 3 = 256. Счётчик хранит 256 разных значений, поэтому показывает 0. Подойдут и 3 + 7, и 5 + 5.", "start": {"score": 246, "hits": 0}, "f": {}}, {"t": "Сборка сообщения", "d": "Восстанови слово из строк канала B.", "goal": "Восстанови слово из строк канала B.", "data": "data.log · номер, канал, часть слова", "rule": "Выбери канал B. Прочитай его фрагменты по возрастанию номера и соедини без пробелов.", "ops": "tune буква — выбрать канал\nsend слово — отправить результат", "example": "tune A выбирает канал A. Команда send TEXT отправит слово TEXT.", "h": "Выпиши только строки с B во втором столбце. Начни с 01.", "why": "По номерам 01, 02, 03 получаем MI, DNIG и HT. Вместе это MIDNIGHT.", "start": {"channel": "A"}, "f": {"data.log": "03  B  HT\n01  C  SO\n02  B  DNIG\n01  A  SUN\n01  B  MI\n02  C  NG\n02  A  SET"}}, {"t": "Алгоритм движения", "d": "Приведи курсор из R в X за 8 шагов или меньше.", "goal": "Приведи курсор из R в X за 8 шагов или меньше.", "data": "R . . # #\n# # . # #\n# . . . X\n\n. свободно    # стена", "rule": "U — вверх, D — вниз, L — влево, R — вправо. Каждая буква означает один шаг. При столкновении запуск остановится. Новый запуск начинается с R.", "ops": "program путь — записать буквы слитно\nrun — выполнить маршрут", "example": "program RD задаёт один шаг вправо и один вниз.", "h": "В верхней строке есть только одно место, где можно спуститься вниз.", "why": "Два шага вправо, два вниз и ещё два вправо обходят стены.", "start": {"path": "", "x": 0, "y": 0}, "f": {}}, {"t": "Скрытые файлы", "d": "Найди и открой файл с меткой FINAL.", "goal": "Найди и открой файл с меткой FINAL.", "data": "Папка из 5 файлов. В обычном списке видны только 2.", "rule": "Имена скрытых файлов начинаются с точки. Получи полный список, прочитай содержимое файлов .txt и загрузи нужный файл.", "ops": "ls -a — все имена\ncat имя — прочитать файл\nload имя — выбрать файл\nopen — открыть выбранный файл", "example": "cat .test.txt читает скрытый файл .test.txt. Точка входит в имя.", "h": "С помощью cat можно прочесть несколько файлов, разделив имена пробелами.", "why": "Метка FINAL находится в .v3.txt. Скрытый файл не показывается в обычном списке, но доступен по имени.", "start": {"file": "—"}, "f": {"v1.txt": "DRAFT", "notes.txt": "NOTES", ".v2.txt": "DRAFT", ".v3.txt": "FINAL", ".cache": "TEMP"}}, {"t": "Разворот строк", "d": "Собери строку ABCDEFGHI из трёх частей.", "goal": "Собери строку ABCDEFGHI из трёх частей.", "data": "A   IHG\nB   CBA\nC   DEF", "rule": "Каждую часть используй один раз. Можно разворачивать символы внутри части, а затем менять порядок частей при сборке.", "ops": "flip буква — развернуть часть\nmix порядок — соединить части", "example": "flip a превратит IHG в GHI. Команда mix abc соединяет A, B и C по порядку.", "h": "Сначала найди часть, из которой получится ABC.", "why": "После разворота B и A получаем ABC и GHI. Между ними нужна часть C.", "start": {"a": "IHG", "b": "CBA", "c": "DEF", "mix": ""}, "f": {}}, {"t": "Сравнение версий", "d": "Верни прежнее значение mode, сохрани остальные текущие параметры.", "goal": "Верни прежнее значение mode, сохрани остальные текущие параметры.", "data": "old.cfg — старая версия\nnow.cfg — рабочая копия", "rule": "Команда set изменяет только рабочую копию. Сравни версии и перенеси только нужное значение.", "ops": "diff файл файл — найти отличия\nset поле значение — изменить поле\ncheck — проверить результат", "example": "set size 10 записывает 10 в поле size.", "h": "Смотри на значение mode в old.cfg. Поля size и color должны остаться как в исходной now.cfg.", "why": "Режим mode меняется на full. В рабочей копии остаются size=98 и color=blue.", "start": {"mode": "basic", "size": "98", "color": "blue"}, "f": {"old.cfg": "mode=full\nsize=12\ncolor=red", "now.cfg": "mode=basic\nsize=98\ncolor=blue"}}, {"t": "Фильтр слоёв", "d": "Оставь только фон и точки.", "goal": "Оставь только фон и точки.", "data": "base   фон\ndots   точки\nfog    туман\ntitle  текст\ngrid   сетка", "rule": "В начале видны все пять слоёв. Указывай английское имя слоя. После изменений проверь результат.", "ops": "hide имя — скрыть слой\nshow имя — вернуть слой\nrender — вывести результат", "example": "hide grid скрывает сетку. Команда show grid вернёт её.", "h": "Нужно отключить три слоя. Фон называется base, точки — dots.", "why": "После отключения fog, title и grid остаются base и dots. Порядок отключения неважен.", "start": {"on": ["base", "dots", "fog", "title", "grid"]}, "f": {}}, {"t": "Повтор записи", "d": "Сохрани второй экземпляр повторяющегося кадра.", "goal": "Сохрани второй экземпляр повторяющегося кадра.", "data": "frames.log · время в мс, номер кадра", "rule": "Сравни соседние номера. Команда seek принимает время в миллисекундах, а step прибавляет 40 мс.", "ops": "seek время — перейти к записи\nstep — вперёд на один кадр\nsnap — сохранить кадр", "example": "seek 4000 и затем step переведут указатель на 4040 мс.", "h": "Найди два одинаковых номера и выбери более позднюю метку времени.", "why": "Кадр 102 записан в 4080 и 4120 мс. Можно сразу ввести seek 4120 и затем snap.", "start": {"ms": 4000}, "f": {"frames.log": "4000  100\n4040  101\n4080  102\n4120  102\n4160  103\n4200  104"}}, {"t": "Сборка файла", "d": "Собери корректную запись Base64 и прочитай её.", "goal": "Собери корректную запись Base64 и прочитай её.", "data": "index.txt · номер, статус, имя части", "rule": "OK означает целую часть, BAD — повреждённую. Соедини имена целых частей по возрастанию номера, затем декодируй результат.", "ops": "join имена — склеить части через пробел\nunpack — декодировать Base64", "example": "join a b прочитает файлы a и b и соединит их содержимое.", "h": "В индексе нужна только одна часть с номером 02. Проверь её статус.", "why": "Целые части head, core, tail дают U1RBUkRVU1Q=. Декодирование возвращает STARDUST.", "start": {"blob": ""}, "f": {"index.txt": "03  OK   tail\n02  BAD  noise\n01  OK   head\n02  OK   core", "head": "U1RB", "core": "UkRV", "tail": "U1Q=", "noise": "WFhY"}}, {"t": "Синхронизация часов", "d": "Установи на обоих устройствах точное время.", "goal": "Установи на обоих устройствах точное время.", "data": "Эталон    12:00:00\nA         11:59:54\nB         12:00:09", "rule": "Время стоит на месте. Положительная поправка прибавляет секунды, отрицательная вычитает. Допустимая поправка от −60 до +60.", "ops": "adjust буква секунды — сдвинуть часы\ncheck — сравнить с эталоном", "example": "adjust A +2 добавляет две секунды к показаниям A.", "h": "A отстаёт, B спешит. Используй разные знаки.", "why": "Часам A не хватает 6 секунд, а B опережают эталон на 9 секунд.", "start": {"a": -6, "b": 9}, "f": {}}, {"t": "Перестановка", "d": "Упорядочь значения по возрастанию.", "goal": "Упорядочь значения по возрастанию.", "data": "Позиция    1  2  3  4\nЗначение   2  3  4  1", "rule": "За один ход можно обменять значения на любых двух позициях. Укажи номера позиций, а не значения.", "ops": "swap N M — обменять две позиции\ntest — проверить порядок", "example": "swap 1 2 поменяет местами первые два элемента.", "h": "Помести 1 на первую позицию. Затем найди, куда переместилась 2.", "why": "После трёх обменов с четвёртой позицией получается 1, 2, 3, 4. Возможны и другие решения.", "start": {"ports": [2, 3, 4, 1]}, "f": {}}, {"t": "Цикл в программе", "d": "Заверши программу со значениями A и B в памяти.", "goal": "Заверши программу со значениями A и B в памяти.", "data": "code.txt · строки выполняются с 1", "rule": "ADD сохраняет значение, DEL удаляет, GOTO переходит на указанный номер, END завершает программу. Изменять можно только адрес перехода.", "ops": "trace — показать ход выполнения\npatch строка адрес — изменить GOTO\nrun — запустить с пустой памятью", "example": "patch 3 1 направит выполнение с третьей строки на первую.", "h": "Сравни, что произойдёт при переходе на 4 и на 5.", "why": "Переход с 3 на 5 разрывает цикл и пропускает удаление B.", "start": {"dest": 2, "cargo": []}, "f": {"code.txt": "1 ADD A\n2 ADD B\n3 GOTO 2\n4 DEL B\n5 END"}}, {"t": "Удаление повторов", "d": "Собери строку из уникальных записей со статусом OK.", "goal": "Собери строку из уникальных записей со статусом OK.", "data": "data.log · номер, статус, буква", "rule": "Отбери OK, отсортируй по номеру и убери только полностью одинаковые строки. Соедини оставшиеся буквы без пробелов.", "ops": "grep OK файл — отбор\nsort — сортировка\nuniq — убрать соседние повторы\ncut 3 — взять третий столбец\nrecord строка — записать буквы\ncheck — проверить", "example": "grep OK data.log | sort передаёт отобранные строки на сортировку.", "h": "Буквы с разными номерами нужно сохранить, даже если сами буквы совпадают.", "why": "Дублируются 02 и 04. Буква H с номерами 05 и 06 должна остаться дважды.", "start": {"track": ""}, "f": {"data.log": "04 OK K\n02 OK S\n03 OLD X\n01 OK K\n02 OK S\n05 OK H\n03 OK H\n04 OK K\n06 OK H"}}, {"t": "Проверка чётности", "d": "Найди и исправь одну ошибку в таблице.", "goal": "Найди и исправь одну ошибку в таблице.", "data": "    1 2 3 4\n1   0 1 1 0\n2   1 0 0 1\n3   1 0 0 0\n4   0 1 1 0", "rule": "В каждой строке и каждом столбце должно быть чётное число единиц. Нумерация с 1. Сначала укажи строку, потом столбец.", "ops": "check — посчитать единицы\ntoggle строка столбец — заменить 0 на 1 или наоборот\ndisplay — проверить таблицу", "example": "toggle 1 2 переключит вторую ячейку первой строки.", "h": "Посмотри, где пересекаются строка и столбец с нечётными суммами.", "why": "Нечётное количество единиц в строке 3 и столбце 4. На их пересечении 0 меняется на 1.", "start": {"grid": ["0110", "1001", "1000", "0110"]}, "f": {}}, {"t": "Две кодировки", "d": "Восстанови текст из строк FX.", "goal": "Восстанови текст из строк FX.", "data": "text.log · номер, тип, данные", "rule": "Оставь FX, упорядочь по номеру и возьми третий столбец. Сними сначала URL-кодирование, затем HEX. Соедини буквы без пробелов.", "ops": "grep FX файл — отбор\nsort — сортировка\ncut 3 — третий столбец\nurl — снять URL-кодирование\nhex — прочитать HEX\nanswer текст — сдать результат", "example": "url %34%32 вернёт 42, а hex 42 даст B. Через | можно объединить команды.", "h": "Передай третий столбец через | url | hex.", "why": "Первая запись %34%33 даёт 43, а затем C. Из пяти строк получается CEGAC.", "start": {"text": ""}, "f": {"text.log": "03 FX  %34%37\n02 TXT  00\n01 FX  %34%33\n04 FX  %34%31\n02 FX  %34%35\n05 FX  %34%33"}}, {"t": "Обработка журнала", "d": "Запусти обработку с профилем ALT, верным словом и временем.", "goal": "Запусти обработку с профилем ALT, верным словом и временем.", "data": "Один профиль скрыт. В events.log записаны номер, статус и данные HEX.", "rule": "Найди скрытый профиль .cfg и загрузи его. Из строк LIVE собери слово по номерам. Время из профиля переведи в миллисекунды, умножив секунды на 1000.", "ops": "ls -a — все файлы\nload имя — загрузить профиль\nqueue слово — сохранить слово\nseek число — время в мс\nstart — проверить настройки", "example": "hex 41 даст A. Если в профиле 2.5 s, введи seek 2500.", "h": "Для слова используй grep, sort, cut 3 и hex. Параметр delay появляется при загрузке профиля.", "why": "Профиль .alt.cfg содержит delay=7.5 s, что равно 7500 мс. Строки LIVE дают NOVA.", "start": {"file": "main.cfg", "queue": "", "ms": 0}, "f": {"main.cfg": "DEFAULT / delay=1 s", ".alt.cfg": "ALT / delay=7.5 s", "events.log": "04 LIVE  41\n01 LIVE  4e\n02 TEST  5a\n03 LIVE  56\n02 LIVE  4f"}}];
+const PN=[['run','Архивист','Прочитай файл через cat','term'],['flag','Первый успех','Выполни одно задание','flag'],['grep','Следопыт','Найди строку через grep','search'],['pipe','Конвейер','Соедини команды через |','list'],['decode','Архивариус','Сними кодировку','file'],['half','Экватор','Выполни 8 заданий','lock'],['hard','Практик','Реши задание с 9 по 16','term'],['ref','Теоретик','Открой справочник','bulb'],['all','Знаток','Выполни все задания','shield']]
 const blank=()=>({done:[],pins:[],cur:0,work:{}})
 let S=blank(),fresh=new Set()
-const storageKey='adele-night-v1'
+const storageKey='adele-class-v1'
 try {const j=JSON.parse(localStorage.getItem(storageKey));if(j?.work&&TK[j.cur])S=j}catch{}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(S))}catch{}}
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 const give=id=>{if(S.pins.includes(id))return;S.pins.push(id);fresh.add(id);toast('Новый пин: '+PN.find(p=>p[0]==id)[1]);$('pb').classList.add('dot');drawPins();save()};
 /* ===== отрисовка ===== */
-function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);if(k%4===0){const g=document.createElement('div');g.className='grp';g.textContent=['01 · Игровой зал','02 · За кулисами','03 · Главная сцена','04 · Ночное шоу'][k/4];$('tl').append(g)}$('tl').append(b)})}
+function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);if(k%4===0){const g=document.createElement('div');g.className='grp';g.textContent='Задания '+(k+1)+'–'+(k+4);$('tl').append(g)}$('tl').append(b)})}
 function drawPins(){const got=PN.filter(p=>S.pins.includes(p[0])).length;$('pc').textContent=got+' / '+PN.length;$('pb').innerHTML=ic('pin')+`<span class="t">Пины</span> ${got}/${PN.length}`;
  $('bd').innerHTML=PN.map((p,k)=>{const on=S.pins.includes(p[0]);return`<div class="pin ${on?CL[k%7]:'lk'} ${fresh.has(p[0])?'fresh':''}" style="--r:${(k*37%9)-4}deg"><div class="pn">${ic(p[3],30)}</div><div><b>${on?p[1]:'???'}</b><small>${p[2]}</small></div></div>`}).join('')}
 const go=n=>{if(n==0&&innerWidth>900)return;if(n==3)give('ref');document.body.dataset.tab=n;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==n));document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',+b.dataset.n==n))};
-[['list','Цели'],['term','Терминал'],['file','Система'],['bulb','Справка']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
-const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Система';wts[2].innerHTML=ic('bulb',15)+'Справочник';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
+[['list','Задания'],['term','Терминал'],['file','Условие'],['bulb','Справка']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
+const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Условие';wts[2].innerHTML=ic('bulb',15)+'Справочник';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
 $('mk').innerHTML=P.shield;$('rs').innerHTML=ic('reset')+'<span class="t">Сбросить</span>';$('px').innerHTML=ic('x');
 $('q').oninput=()=>{const v=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#ref details').forEach(d=>{const hit=d.textContent.toLowerCase().includes(v);d.hidden=!hit;d.open=!!v&&hit;n+=hit});$('nf').hidden=!!n};
 $('pb').onclick=()=>{$('pm').classList.add('on');$('pb').classList.remove('dot');drawPins();setTimeout(()=>{fresh=new Set},700)};
@@ -247,75 +262,63 @@ function pipeline(line){
  awards.forEach(give);refresh();save()
  out(rows.length?rows.join('\n'):'Совпадений нет.',rows.length?'':'mu')
 }
-let z,audio
-const land=['...##','##.##','#....']
+let z
 const layers=['base','dots','fog','title','grid']
 const frames=[100,101,102,102,103,104]
-function sound(seq){
- try{
-  audio??=new AudioContext();audio.resume()
-  ;[...seq].forEach((letter,i)=>{
-   const at=audio.currentTime+i*.17,o=audio.createOscillator(),v=audio.createGain()
-   o.type='triangle';o.frequency.value=({C:262,D:294,E:330,F:349,G:392,A:440,B:494,K:100,H:1320,S:320})[letter]||520
-   o.connect(v);v.connect(audio.destination);v.gain.setValueAtTime(.15,at);v.gain.exponentialRampToValueAtTime(.0001,at+.15)
-   o.start(at);o.stop(at+.16)
-  })
- }catch{}
-}
+function clock(d){return new Date(43200000+d*1000).toISOString().slice(11,19)}
 function view(){
  switch(S.cur){
- case 0:return 'SCORE   '+String(z.score).padStart(3,'0')+'   / 255     '+z.hits+' из 2 ударов\n'+Array.from({length:8},(_,i)=>(z.score&(128>>i))?'▣':'□').join(' ')
- case 1:return 'FM  '+['A','B','C'].map(v=>z.channel===v?'['+v+']':v).join('   ')+'   '+(z.sent||'· · ·')+'\n▁▃▂▅▆▃▅▂▁▃▇▆▂▃▅▂▂▃▇▅▂▁▂▅▁'
- case 2:return land.map((r,y)=>[...r].map((v,x)=>x===z.x&&y===z.y?'R':x===4&&y===2?'X':v).join('  ')+'    '+(['ROVER',z.path||'—',''][y])).join('\n')
- case 3:return 'SCENE   '+z.scene+'\n'+t.f[z.scene]
- case 4:return 'A '+z.a+'   B '+z.b+'   C '+z.c+'\nOUT   '+(z.mix||'—')
- case 5:return 'bridge   '+z.bridge+'\nscore    '+z.score+'    weather   '+z.weather
- case 6:return layers.map(n=>(z.on.includes(n)?'▣ ':'□ ')+n).join('  ')+'\n'+(w.win?'✦    ·   ✧     ✦    ·      ✧':'Видимых слоёв  '+z.on.length)
- case 7:return 'TIME   '+z.ms+' ms     FRAME   '+frames[(z.ms-4000)/40]+'\n'+frames.map((n,i)=>i===(z.ms-4000)/40?'['+n+']':' '+n+' ').join('')
- case 8:return 'DATA   '+(z.blob||'—')+'\n'+z.blob.length+' из 12 знаков'
- case 9:return 'A   '+clock(z.a)+'    B   '+clock(z.b)+'\nMASTER   12:00:00'
- case 10:return z.ports.map((p,i)=>(i+1)+' '+p).join('  ')+'\n1 bass   2 voice   3 video   4 light'
- case 11:return '03  GOTO '+z.dest+'   →   '+t.f['flight.bot'].split('\n')[z.dest-1]+'\nГруз   '+(z.cargo.join(' + ')||'—')
- case 12:return 'DRUM   '+(z.track||'—')+'\n'+(z.track||'......').split('').map(l=>({K:'▃',H:'▇',S:'▅'})[l]||'▁').join(' ')
- case 13:return z.grid.map((r,i)=>(i+1)+'   '+[...r].map(c=>c==='1'?'■':'·').join('  ')).join('\n')
- case 14:return 'SYNTH   '+(z.notes||'—')+'\n▏C ▕ D ▕ E ▕ F ▕ G ▕ A ▕ B ▕'
- case 15:return 'SCENE   '+z.scene+'\nCUE   '+z.ms+' ms     QUEUE   '+(z.queue||'—')
+ case 0:return 'Счётчик   '+z.score+'     Ходы   '+z.hits+' / 2'
+ case 1:return 'Канал   '+z.channel
+ case 2:return ['...##','##.##','#....'].map((r,y)=>[...r].map((v,x)=>x===z.x&&y===z.y?'R':x===4&&y===2?'X':v).join(' ')).join('\n')+'   '+(z.path||'')
+ case 3:return 'Выбран файл   '+z.file
+ case 4:return 'A '+z.a+'   B '+z.b+'   C '+z.c+'\nИтог   '+(z.mix||'—')
+ case 5:return 'mode='+z.mode+'   size='+z.size+'   color='+z.color
+ case 6:return 'Видны   '+(z.on.join('  ')||'—')
+ case 7:return 'Время   '+z.ms+' мс     Кадр   '+frames[(z.ms-4000)/40]
+ case 8:return 'Собрано   '+(z.blob||'—')
+ case 9:return 'A   '+clock(z.a)+'    B   '+clock(z.b)
+ case 10:return 'Порядок    '+z.ports.join('   ')
+ case 11:return '3 GOTO '+z.dest+'    Память   '+(z.cargo.join(', ')||'—')
+ case 12:return 'Строка   '+(z.track||'—')
+ case 13:return z.grid.map((r,i)=>(i+1)+'   '+[...r].join(' ')).join('\n')
+ case 14:return 'Текст   '+(z.text||'—')
+ case 15:return z.file+'   '+z.ms+' мс    '+(z.queue||'—')
  }
 }
-function clock(d){return new Date(43200000+d*1000).toISOString().slice(11,19)}
 function sync(){
- if(S.cur===5)t.f['now.sav']=Object.entries(z).map(([k,v])=>k+'='+v).join('\n')
- if(S.cur===11)t.f['flight.bot']=t.f['flight.bot'].replace(/GOTO \d+/,'GOTO '+z.dest)
+ if(S.cur===5)t.f['now.cfg']=Object.entries(z).map(([k,v])=>k+'='+v).join('\n')
+ if(S.cur===11)t.f['code.txt']=t.f['code.txt'].replace(/GOTO \d+/,'GOTO '+z.dest)
 }
-function done(message){
+function done(){
  w.win=true
  if(!S.done.includes(S.cur))S.done.push(S.cur)
  give('flag');if(S.cur>=8)give('hard');if(S.done.length>=8)give('half');if(S.done.length===16)give('all')
  drawList()
- out('✓ '+message+'   FLAG{'+t.tag+'}','ok')
- out(t.why)
- out(S.done.length===16?'Все 16 флагов собраны! Коллекция во вкладке «Система».':'next — следующая миссия · retry — повторить','c')
+ out('✓ Задание выполнено','ok');out(t.why)
+ out(S.done.length===16?'Все 16 заданий выполнены!':'next — дальше · retry — повторить','c')
 }
 function act(c,a){
  const [p,q]=a
- const need=(ok,msg='Проверь формат команды через help.')=>{if(!ok)fail(msg)}
- const same=(goal,yes,no)=>goal?done(yes):out(no,'er')
+ const need=(ok,msg='Проверь формат команды в условии.')=>{if(!ok)fail(msg)}
+ const same=(goal,no)=>goal?done():out(no,'er')
  const file=n=>{need(Object.hasOwn(t.f,n),'Нет такого файла. Введи ls.');return t.f[n]}
  const num=(v,min,max)=>need(/^[+-]?\d+$/.test(v)&&+v>=min&&+v<=max,'Допустимы целые числа от '+min+' до '+max+'.')
- need(t.ops.split('\n').some(row=>row.split(' ')[0]===c),'Эта команда здесь недоступна. Введи help.')
- const count=t.ops.split('\n').find(row=>row.startsWith(c+' ')).split(' —')[0].split(' ').length-1
- if(c!=='join')need(a.length===count)
+ const row=t.ops.split('\n').find(row=>row.startsWith(c+' '))
+ need(row,'Команда не найдена. Введи help.')
+ if(c!=='join')need(a.length===row.split(' —')[0].split(' ').length-1,'Формат команды: '+row)
  switch(S.cur){
  case 0:{
-  const points={star:7,coin:3,ring:5,ball:2}
-  need(Object.hasOwn(points,p),'Нет такой мишени. Посмотри cat points.txt.')
-  need(z.hits<2,'Комбо закончилось. Начни заново через retry.')
-  const sum=z.score+points[p];z.score=sum%256;z.hits++;out(sum+' → '+z.score+' на табло')
-  if(z.hits===2)same(!z.score,'Открыт секретный уровень.','Комбо завершено. Нужно ровно 0. Введи retry.')
+  need(['2','3','5','7'].includes(p),'Выбери одно число из списка 2, 3, 5, 7.')
+  need(z.hits<2,'Оба хода использованы. Введи retry.')
+  const old=z.score,sum=old+Number(p);z.score=sum%256;z.hits++
+  out(old+' + '+p+' = '+sum+(sum>=256?' → '+z.score+' на счётчике':''))
+  if(z.hits===2)same(!z.score,'Получилось '+z.score+'. Нужно 0. Введи retry и попробуй снова.')
+  else out('Остался один ход. Введи вторую команду add с числом.','mu')
   break}
  case 1:
-  if(c==='tune'){need(/^[abc]$/.test(p),'Есть только A, B и C.');z.channel=p.toUpperCase();out('В эфире канал '+z.channel)}
-  else{need(z.channel==='B','Это другой канал.');need(/^[a-z]{1,14}$/.test(p));z.sent=p.toUpperCase();same(p==='midnight','Эфир перехвачен.','Помехи. Проверь порядок фрагментов.')}
+  if(c==='tune'){need(/^[abc]$/.test(p),'Есть только A, B и C.');z.channel=p.toUpperCase();out('Выбран канал '+z.channel)}
+  else{need(z.channel==='B','Сначала выбери канал B.');same(p==='midnight','Проверь порядок фрагментов.')}
   break
  case 2:
   if(c==='program'){need(/^[udlr]{1,8}$/.test(p),'Нужны от 1 до 8 букв U D L R.');z.path=p.toUpperCase();z.x=z.y=0;out('В памяти '+z.path)}
@@ -324,114 +327,95 @@ function act(c,a){
    z.x=z.y=0
    for(const [i,d] of [...z.path].entries()){
     const [dx,dy]=({U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]})[d]
-    if(land[z.y+dy]?.[z.x+dx]!=='.')return out('Столкновение на шаге '+(i+1)+'. Перепиши маршрут.','er')
+    if(['...##','##.##','#....'][z.y+dy]?.[z.x+dx]!=='.')return out('Столкновение на шаге '+(i+1)+'. Перепиши маршрут.','er')
     z.x+=dx;z.y+=dy
-    if(z.x===4&&z.y===2)return done('Чип получен.')
+    if(z.x===4&&z.y===2)return done()
    }
    out('Маршрут закончился раньше цели.','er')
   }break
  case 3:
-  if(c==='load'){file(p);need(p.endsWith('.scene'),'Это не сцена.');z.scene=p;out('Сцена загружена.')}
-  else same(file(z.scene).startsWith('ending'),'Скрытый финал запущен.','Эта сцена не содержит финал.')
+  if(c==='load'){file(p);z.file=p;out('Выбран файл '+p)}
+  else{need(z.file!=='—','Сначала выбери файл командой load.');same(file(z.file)==='FINAL','Нет метки FINAL.')}
   break
  case 4:
-  if(c==='flip'){need(/^[abc]$/.test(p));z[p]=[...z[p]].reverse().join('');z.mix='';out('Дорожка '+p+' → '+z[p])}
-  else{need([...p].sort().join('')==='abc','Нужны все три буквы по одному разу.');z.mix=[...p].map(k=>z[k]).join('');out(z.mix);same(z.mix==='MOONLIGHT','Трек восстановлен.','Проверь порядок и направление.')}
+  if(c==='flip'){need(/^[abc]$/.test(p));z[p]=[...z[p]].reverse().join('');z.mix='';out(p+' → '+z[p])}
+  else{need([...p].sort().join('')==='abc','Нужны все три буквы по одному разу.');z.mix=[...p].map(k=>z[k]).join('');out(z.mix);same(z.mix==='ABCDEFGHI','Проверь порядок и направление.')}
   break
  case 5:
   if(c==='diff'){const x=file(p).split('\n'),y=file(q).split('\n');out(x.map((r,i)=>r===y[i]?'':r+' → '+y[i]).filter(Boolean).join('\n')||'Версии совпадают.')}
-  else if(c==='set'){need(Object.hasOwn(z,p)&&/^[a-z0-9]{1,10}$/.test(q),'Проверь поле и значение.');z[p]=q;out('now.sav · '+p+'='+q)}
-  else same(z.bridge==='open'&&z.score==='98'&&z.weather==='sun','Остров открыт.','Проверь мост, погоду и очки. Исходная копия доступна через retry.')
+  else if(c==='set'){need(Object.hasOwn(z,p)&&/^[a-z0-9]{1,10}$/.test(q),'Проверь поле и значение.');z[p]=q;out('now.cfg · '+p+'='+q)}
+  else same(z.mode==='full'&&z.size==='98'&&z.color==='blue','Сверь все поля с условием. Введи retry, чтобы начать заново.')
   break
  case 6:
-  if(c==='render')same(z.on.slice().sort().join()==='base,dots','Созвездие проявилось.','Проверь набор видимых слоёв.')
-  else{need(layers.includes(p),'Имена слоёв есть в layers.txt.');z.on=z.on.filter(n=>n!==p);if(c==='show')z.on.push(p);out(p+(c==='show'?' включён':' скрыт'))}
+  if(c==='render')same(z.on.slice().sort().join()==='base,dots','Проверь список видимых слоёв.')
+  else{need(layers.includes(p),'Сверь имя слоя с таблицей.');z.on=z.on.filter(n=>n!==p);if(c==='show')z.on.push(p);out(p+(c==='show'?' включён':' скрыт'))}
   break
  case 7:
-  if(c==='snap')same(z.ms===4120,'В кадре спрятан флаг.','Здесь обычный кадр.')
+  if(c==='snap')same(z.ms===4120,'Нужен второй кадр с повторяющимся номером.')
   else{const ms=c==='step'?z.ms+40:Number(p);need(ms>=4000&&ms<=4200&&ms%40===0,'Нет такой метки. Посмотри frames.log.');z.ms=ms;out('Кадр '+frames[(ms-4000)/40]+' · '+ms+' мс')}
   break
  case 8:
   if(c==='join'){need(a.length>=1&&a.length<=6);z.blob=a.map(file).join('');out(z.blob)}
-  else{need(z.blob,'Сначала собери части.');const text=decode('b64',z.blob);out(text);same(text==='STARDUST','Открыт архив STARDUST.','Проверь порядок частей.')}
+  else{need(z.blob,'Сначала собери части.');const text=decode('b64',z.blob);out(text);same(text==='STARDUST','Проверь порядок частей.')}
   break
  case 9:
   if(c==='adjust'){need(p==='a'||p==='b');num(q,-60,60);z[p]+=Number(q);out(p+' → '+clock(z[p]))}
-  else same(!z.a&&!z.b,'Свет синхронизирован.','Расхождение A '+z.a+' с, B '+z.b+' с.')
+  else same(!z.a&&!z.b,'Расхождение A '+z.a+' с, B '+z.b+' с.')
   break
  case 10:
   if(c==='swap'){num(p,1,4);num(q,1,4);const x=z.ports;[x[p-1],x[q-1]]=[x[q-1],x[p-1]];out('Поменяли '+p+' ↔ '+q)}
-  else{const n=z.ports.filter((v,i)=>v===['floor','speaker','screen','laser'][i]).length;same(n===4,'Сцена подключена.','На месте '+n+' из 4 приборов.')}
+  else same(z.ports.join('')==='1234','Проверь порядок значений.')
   break
  case 11:
   if(c==='patch'){need(p==='3','Изменить можно только GOTO.');num(q,1,5);z.dest=+q;out('3 GOTO '+q)}
   else{
    let pc=1,log=[];const bag=new Set()
-   while(pc<=5&&!log.includes(pc)){log.push(pc);if(pc===5)break;if(pc===1)bag.add('red');if(pc===2)bag.add('blue');if(pc===4)bag.delete('blue');pc=pc===3?z.dest:pc+1}
-   z.cargo=[...bag];out(log.join(' → ')+(pc===5?' · LAND':' → '+pc+' · цикл'))
-   if(c==='run')same(pc===5&&bag.size===2,'Дрон сел с двумя грузами.',pc!==5?'Цикл не завершился.':'Потерян синий груз.')
+   while(pc<=5&&!log.includes(pc)){log.push(pc);if(pc===5)break;if(pc===1)bag.add('A');if(pc===2)bag.add('B');if(pc===4)bag.delete('B');pc=pc===3?z.dest:pc+1}
+   z.cargo=[...bag];out(log.join(' → ')+(pc===5?' · END':' → '+pc+' · цикл'))
+   if(c==='run')same(pc===5&&bag.size===2,pc!==5?'Цикл не завершился.':'Потеряно значение B.')
   }break
  case 12:
-  if(c==='record'){need(/^[ksh]{1,16}$/.test(p),'Ритм состоит из букв K S H.');z.track=p.toUpperCase();out(z.track)}
-  else{need(z.track,'Сначала запиши дорожку.');sound(z.track);same(z.track==='KSHKHH','Точный ритм.','Проверь номера повторяющихся ударов.')}
+  if(c==='record'){need(/^[ksh]{1,16}$/.test(p),'Используй буквы K S H.');z.track=p.toUpperCase();out(z.track)}
+  else same(z.track==='KSHKHH','Проверь номера повторяющихся записей.')
   break
  case 13:{
   const count=s=>s.split('1').length-1,r=z.grid.map(count),cols=[0,1,2,3].map(i=>count(z.grid.map(v=>v[i]).join('')))
   if(c==='check')out('Строки    '+r.join('  ')+'\nСтолбцы   '+cols.join('  '))
   else if(c==='toggle'){num(p,1,4);num(q,1,4);let row=[...z.grid[p-1]];row[q-1]=1-row[q-1];z.grid[p-1]=row.join('');out('Изменена точка '+p+', '+q)}
-  else same([...r,...cols].every(v=>v%2===0)&&z.grid.join('')==='0110100110010110','Матрица восстановлена.','Проверь чётность. Нужна одна правка исходной матрицы.')
+  else same(z.grid.join('')==='0110100110010110','Проверь чётность. Нужна одна правка исходной таблицы.')
   break}
- case 14:need(/^[a-g]{1,12}$/.test(p),'Ноты A–G, без пробелов.');z.notes=p.toUpperCase();sound(z.notes);same(z.notes==='CEGAC','Синтезатор узнал мелодию.','Проверь порядок и ноты.');break
+ case 14:need(/^[a-z]{1,12}$/.test(p),'Введи буквы без пробелов.');z.text=p.toUpperCase();same(z.text==='CEGAC','Проверь порядок и буквы.');break
  case 15:
-  if(c==='load'){file(p);need(p.endsWith('.show'));z.scene=p;out(file(p))}
+  if(c==='load'){file(p);need(p.endsWith('.cfg'),'Выбери профиль .cfg.');z.file=p;out(file(p))}
   else if(c==='seek'){num(p,0,60000);z.ms=+p;out('Таймер '+z.ms+' мс')}
   else if(c==='queue'){need(/^[a-z]{1,12}$/.test(p));z.queue=p.toUpperCase();out('В очереди '+z.queue)}
-  else{need(z.scene==='.night.show','Загружен обычный финал.');need(z.queue==='NOVA','Проверь команду из журнала.');need(z.ms===7500,'Метка CUE не совпала.');sound('CEGAC');done('Ночное шоу запущено!')}
+  else{need(z.file==='.alt.cfg','Нужен профиль ALT.');need(z.queue==='NOVA','Проверь слово из журнала.');need(z.ms===7500,'Проверь перевод времени в миллисекунды.');done()}
  }
 }
-const art=[
-'011111110/122222221/121111121/120101021/122222221/011111110/011010110/122222221/111111111',
-'000010000/010010010/100010001/101020101/100010001/010010010/000101000/001111100/010000010',
-'000020000/000010000/011111110/110000011/110200211/110000011/011111110/001000100/011000110',
-'111111111/112222211/111222111/110020011/110000011/100010001/100111001/101111101/111111111',
-'000011110/000110010/000100010/000100010/000102220/022202220/022200000/000000000',
-'111111110/112222101/112220101/111111111/110000011/101111101/101111101/101111101/111111111',
-'020000000/222000200/020000000/000010000/000111000/001111100/000111000/000010020',
-'111111111/120000021/100100001/120110021/100111001/120110021/100100001/120000021/111111111',
-'011111110/011121110/011211110/011121110/011211110/011121110/011222110/011202110/011111110',
-'001111100/010000010/100010001/100010001/100022201/100000001/100000001/010000010/001111100',
-'010010010/020010010/020010020/010010020/010010010/010020010/010020010/010010010',
-'111000111/020000020/010000010/011111110/001222100/001111100/010000010/110000011',
-'000010000/001010010/001010010/101110111/212121212/101110111/001010010/001010010/000010000',
-'011101110/010101010/011101110/000000000/011102220/010102020/011102220',
-'111111111/101010101/101010101/101010101/111111111/121212121/121212121/111111111',
-'000020000/010020010/001000100/000111000/220121022/000111000/001000100/010020010/000020000']
-function icon(){
- let svg=''
- art[S.cur].split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='0')svg+='<rect x="'+(x*5)+'" y="'+(y*5)+'" width="4.7" height="4.7" fill="'+(v==='1'?'currentColor':'#ffe491')+'"/>'}))
- return '<svg viewBox="0 0 45 45" aria-hidden="true">'+svg+'</svg>'
+function instructions(){
+ const raw=Object.entries(TK[S.cur].f).filter(([n])=>!n.startsWith('.')&&S.cur!==3).map(([n,data])=>'<pre><b>'+H(n)+'</b>\n'+H(data)+'</pre>').join('')
+ return '<h3>Входные данные</h3><pre>'+H(t.data)+'</pre>'+raw+'<h3>Правила</h3><p>'+H(t.rule)+'</p><h3>Команды</h3>'+t.ops.split('\n').map(l=>{let [a,b]=l.split(' — ');return '<p><code>'+H(a)+'</code> — '+H(b)+'</p>'}).join('')+'<h3>Пример ввода</h3><p>'+H(t.example)+'</p>'
 }
 function refresh(){
  sync();save()
  $('count').textContent=S.done.length+' / 16'
- $('sign').textContent='~ $'
- $('panel').style.setProperty('--accent',w.win?'#7ee787':['#90baff','#fa98c6','#7ce2ce','#c4a4ff'][S.cur%4])
- $('panel').innerHTML=icon()+'<div><b>'+t.tag+' / '+(w.win?'✓ ФЛАГ ПОЛУЧЕН':'ПОДКЛЮЧЕНО')+'</b><pre>'+H(view())+'</pre></div>'
- $('fl').innerHTML=[['Сеанс · '+t.t,view()],['Команды',t.ops],['Файлы · ls',files().filter(n=>!n.startsWith('.')||w.all).join('\n')],['Мои флаги',S.done.map(i=>'⚑ '+TK[i].tag+'  ·  '+TK[i].t).join('\n')||'Пока пусто.']].map(([a,b],i)=>'<div class="fl '+CL[i]+'"><h4>'+H(a)+'</h4><pre>'+H(b)+'</pre></div>').join('')
+ $('sign').textContent='$'
+ $('panel').innerHTML='<b>'+(w.win?'✓ Выполнено':'Текущее состояние')+'</b><pre>'+H(view())+'</pre>'
+ $('fl').innerHTML='<div class="guide"><h3>Цель</h3><p>'+H(t.goal)+'</p>'+instructions()+'</div>'
 }
 function pick(k,initial=false){
  S.cur=k;t=JSON.parse(JSON.stringify(TK[k]));w=S.work[k]??={read:[],win:false,z:t.start};z=w.z
  historyList=[];cursor=0;draft='';input.value='';term.replaceChildren()
  go(1);drawList();refresh();$('p2').scrollTop=0
- $('goal').innerHTML='<b>'+String(k+1).padStart(2,'0')+' · '+t.t+'<button id="gh">'+ic('bulb',15)+'Подсказка</button></b><span>'+H(t.goal)+'</span>'
+ $('goal').innerHTML='<b>'+String(k+1).padStart(2,'0')+' · '+t.t+'<button id="gh">'+ic('bulb',15)+'Подсказка</button></b><span><strong>Цель</strong> · '+H(t.goal)+'</span>'
  $('gh').onclick=()=>{out(t.h,'u');input.focus()}
- $('goal').scrollTop=0
- if(w.win){out('✓ FLAG{'+t.tag+'} · '+t.why,'ok');out('next — дальше · retry — повторить','c')}
+ $('brief').innerHTML=instructions();$('brief').scrollTop=0;$('goal').scrollTop=0
+ if(w.win){out('✓ Задание выполнено. '+t.why,'ok');out('next — дальше · retry — повторить','c')}
  else{
-  out('guest@'+t.tag.toLowerCase()+'  ~  '+files().filter(n=>!n.startsWith('.')).join('   '),'ok')
-  out(t.ops,'c')
-  if(k===0)out('Введи cat points.txt и нажми Enter. Узнай, сколько очков даёт каждая мишень.')
-  out('ls — файлы · cat имя — читать · help — справка · retry — заново','mu')
+  out('Вводи команды по одной и нажимай Enter.','ok')
+  if(k===0)out('add число — прибавить 2, 3, 5 или 7.\nНапример, add 2 прибавит 2.','c')
+  else out(t.ops,'c')
+  out('help — справка · retry — заново','mu')
  }
  if(!initial||innerWidth>900)input.focus({preventScroll:true})
  if(innerWidth>900)document.querySelector('.tk.cur').scrollIntoView({block:'nearest'})
@@ -445,7 +429,7 @@ function sh(line){
   if(c==='retry'){delete S.work[S.cur];return pick(S.cur)}
   if(c==='next'){
    for(let i=1;i<16;i++){const j=(S.cur+i)%16;if(!S.done.includes(j))return pick(j)}
-   return out('Других незавершённых миссий нет. Выбери цель или введи retry.')
+   return out('Других незавершённых заданий нет. Выбери задание или введи retry.')
   }
   if(c==='help')return out(t.ops+'\n\nls [-a] · cat файл · grep текст файл · sort · uniq · cut N · wc\nb64 · hex · url · hint · status · clear · retry · next\nПример цепочки: grep OK log.txt | sort | cut 2\nСтрелки ↑ ↓ листают историю. Подробности в справочнике.','c')
   if(c==='clear')return term.replaceChildren()
@@ -457,7 +441,7 @@ function sh(line){
    return out(files().filter(n=>a.length||!n.startsWith('.')).join('   '),'ok')
   }
   if(['cat','grep','wc','sort','cut','uniq','b64','hex','url'].includes(c))return pipeline(raw)
-  if(w.win)return out('Миссия пройдена. Введи next или retry.')
+  if(w.win)return out('Задание выполнено. Введи next или retry.')
   act(c,a)
  }catch(e){out(e.message,'er')}
  finally{refresh()}
